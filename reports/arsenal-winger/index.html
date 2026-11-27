@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1040">
+<title>Solving Arsenal's Winger Problem · Taktikos</title><meta name="description" content="Scouting reports built on public data: a real problem at a real club, four players who could solve it, and a verdict.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE elegant magazine, one rule made visible
+   IDEA a long-read football magazine spread in two inks: petrol for the case, forest for the verdict
+   PICTURE the full report page, then the seven TikTok slides in a row
+   COLOUR cream ground, ink, deep petrol #0b3a47 for everything up to the verdict, forest #1f4b37 only for the verdict
+   TYPE DM Serif Display + Newsreader, Manrope for labels, body 1.8
+   LAYOUT rule line on top, report mockup, then a sideways strip of slides */
+:root{color-scheme:light dark;--bg:light-dark(#efe7d8,#1a1714);--ink:light-dark(#1f1a15,#ede5d6);--mute:light-dark(#6a5f52,#b0a593);--line:light-dark(#d9cdb8,#3a332b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3vw,44px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font:400 clamp(34px,4vw,48px)/1.05 'DM Serif Display',Georgia,serif;margin:0 0 8px}
+h2{font:400 28px/1.15 'DM Serif Display',Georgia,serif;margin:34px 0 10px}
+.rule{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 20px;font-weight:600}
+.rule span{display:flex;align-items:center;gap:8px}
+.rule i{width:18px;height:18px;border-radius:4px;display:inline-block}
+.lead{color:var(--mute);margin:0 0 18px;max-width:76ch}
+.scroll{overflow-x:auto;border-radius:12px}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.note{color:var(--mute);font-size:13px;margin-top:24px}
+.pg{--P:#0b3a47;--F:#1f4b37;--c:#f1e8d7;--k:#1c1a17;--r:#d8cbb3;--tP:#e6dcc8;min-width:980px;border-radius:12px;overflow:hidden;background:var(--c);color:var(--k);font:15px/1.8 Newsreader,Georgia,serif}
+.nav{display:flex;justify-content:space-between;align-items:baseline;padding:14px 30px;background:var(--P);color:var(--c);font:13px/1.6 Manrope,sans-serif}
+.nav b{font:400 26px/1 'DM Serif Display',serif}
+.spread{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.art{min-height:300px;position:relative;overflow:hidden;background:var(--P)}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.copy{padding:26px 30px}
+.copy h3{font:400 50px/1 'DM Serif Display',serif;margin:0 0 12px}
+.copy h3 i{color:var(--P)}
+.dek{font-size:17px;margin:0 0 10px}
+.cols{columns:2;column-gap:22px;font-size:14px}
+.cols p{margin:0 0 8px}
+.cols p:first-child::first-letter{font:400 46px/.8 'DM Serif Display',serif;float:left;padding:6px 6px 0 0;color:var(--P)}
+.sec{font:600 12.5px/1.6 Manrope,sans-serif;color:var(--P);padding:16px 30px 0}
+.picks{padding:8px 30px 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pk{background:var(--tP);border-radius:8px;padding:14px 16px;border-top:5px solid var(--P)}
+.pk .n{font:400 38px/1 'DM Serif Display',serif;color:var(--P)}
+.pk h4{font:600 19px/1.2 Newsreader,serif;margin:4px 0 0}
+.pk small{font:12px/1.6 Manrope,sans-serif;opacity:.8;display:block}
+.rank{padding:0 30px 20px}
+.rank table{width:100%;border-collapse:collapse;font:13px/1.8 Manrope,sans-serif}
+.rank td,.rank th{border-top:1px solid var(--r);padding:2px 8px;text-align:left}
+.rank th{font-weight:600;opacity:.7}.rank .n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--r);position:relative}.bar i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--P)}
+.verdict{background:var(--F);color:var(--c);padding:24px 30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.verdict .lab{font:600 12.5px/1.6 Manrope,sans-serif;opacity:.85}
+.verdict h3{font:400 40px/1.05 'DM Serif Display',serif;margin:2px 0 10px}
+.verdict p{margin:0;font-size:15.5px}
+.vc{background:var(--c);color:var(--k);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.vc b{font:400 26px/1.1 'DM Serif Display',serif;color:var(--F)}
+.vc dl{display:grid;grid-template-columns:auto auto;gap:0 12px;margin:6px 0 0;font:13px/1.7 Manrope,sans-serif}
+.vc dt{opacity:.7}.vc dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.prob{padding:26px 30px 30px;border-top:1px solid var(--r)}
+.kick{font:600 12.5px/1.6 Manrope,sans-serif;color:var(--P);letter-spacing:.04em;text-transform:uppercase}
+.prob h3,.pl h3{font:400 36px/1.1 'DM Serif Display',serif;margin:4px 0 12px}
+.prob .cols{font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.fact{background:var(--tP);border-radius:8px;padding:14px 16px;border-top:5px solid var(--P)}
+.fact b{display:block;font:600 12.5px/1.6 Manrope,sans-serif;color:var(--P)}
+.fact p{margin:4px 0 0;font-size:14.5px}
+.scale{margin:14px 0 4px;height:6px;border-radius:3px;background:var(--r);position:relative}
+.scale i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--P);transform:translate(-50%,-50%);border:3px solid var(--tP)}
+.scale u{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--P);text-decoration:none}
+.ends{display:flex;justify-content:space-between;font:12px/1.6 Manrope,sans-serif;opacity:.75}
+.pl{padding:30px 30px 34px;border-top:1px solid var(--r)}
+.pl.alt{background:var(--tP)}
+.plh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:end;margin-bottom:16px}
+.plh .num{font:400 76px/.85 'DM Serif Display',serif;color:var(--P)}
+.plh h3{margin:0}
+.plh small{font:13px/1.6 Manrope,sans-serif;opacity:.8}
+.tagp{font:600 12.5px/1 Manrope,sans-serif;color:var(--c);background:var(--P);border-radius:999px;padding:7px 12px}
+.blurb{font-size:17px;line-height:1.8;margin:0 0 18px;max-width:84ch}
+.blurb::first-line{font-weight:600}
+.plb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+.blk{background:var(--c);border-radius:10px;padding:16px 18px}
+.pl:not(.alt) .blk{background:#e6dcc8}
+.blk .kick{margin-bottom:6px}
+.stats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.fit{font:400 54px/1 'DM Serif Display',serif;color:var(--P)}.fit small{font:400 20px/1 'DM Serif Display',serif;opacity:.6}
+.vals{display:grid;grid-template-columns:auto auto;gap:0 14px;margin:8px 0 10px;font:13px/1.8 Manrope,sans-serif}
+.vals dt{opacity:.7}.vals dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bw{font:13px/1.75 Manrope,sans-serif}.bw b{font-weight:700;color:var(--P)}
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;margin:0 0 12px;font:13.5px/1.9 Manrope,sans-serif}
+.prof dt{opacity:.7}.prof dd{margin:0;font-weight:600}
+.car{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--P);font-size:14px;line-height:1.8}
+.car li{position:relative;padding:0 0 6px}
+.car li::before{content:'';position:absolute;left:-20px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--P)}
+.car span{font:600 12.5px/1.6 Manrope,sans-serif;opacity:.75;margin-right:8px}
+.vd{background:var(--F);color:var(--c);padding:34px 30px 36px}
+.vd .lab{font:600 12.5px/1.6 Manrope,sans-serif;opacity:.85;letter-spacing:.04em;text-transform:uppercase}
+.vd h3{font:400 54px/1.02 'DM Serif Display',serif;margin:4px 0 12px}
+.vtop{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:30px;align-items:center}
+.vtop p{margin:0;font-size:16.5px}
+.vfig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:end}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+.why div{border-top:2px solid rgba(241,232,215,.5);padding-top:10px}
+.why b{display:block;font:400 22px/1.2 'DM Serif Display',serif;margin-bottom:4px}
+.why p{margin:0;font-size:14.5px}
+.cmp{width:100%;border-collapse:collapse;font:13.5px/1.9 Manrope,sans-serif}
+.cmp th,.cmp td{padding:3px 10px;text-align:left;border-top:1px solid rgba(241,232,215,.25)}
+.cmp th{font-weight:600;opacity:.75}.cmp .n{text-align:right;font-variant-numeric:tabular-nums}
+.cmp tr.win td{background:var(--c);color:var(--k);font-weight:700}
+.cmp tr.win td:first-child{border-radius:6px 0 0 6px}.cmp tr.win td:last-child{border-radius:0 6px 6px 0}
+.foot{background:var(--P);color:var(--c);padding:10px 30px;font:12.5px/1.7 Manrope,sans-serif;display:flex;justify-content:space-between}
+.art .ill{position:absolute;inset:0;width:100%;height:100%}
+.opts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 16px}
+.opts>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.opts span{font-weight:700;margin-right:4px}
+.opts button{font:600 14px/1 Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{background:#0b3a47;color:#f1e8d7;border-color:#0b3a47}
+.opts button:focus-visible{outline:3px solid var(--mute);outline-offset:2px}
+.ph{display:block;width:100%;height:100%}
+.big{font:400 58px/1.02 'DM Serif Display',serif;margin:4px 0 10px;color:var(--c)}
+.big i{color:inherit}
+.big.ink{color:var(--k);font-size:50px}.big.ink i{color:var(--P)}
+.p1{position:relative;height:400px;overflow:hidden}
+.p1 .ph{position:absolute;inset:0}
+.p1t{position:absolute;inset:auto 0 0 0;padding:90px 30px 26px;background:linear-gradient(transparent,#0b3a47 70%);color:var(--c)}
+.p1t p{margin:0;font-size:17px;max-width:60ch}
+.prob h3{margin-top:0}
+.p2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:28px 30px;align-items:start}
+.frame{margin:0;background:#e6dcc8;padding:12px 12px 8px;border-radius:4px}
+.frame .ph{aspect-ratio:4/3;height:auto}
+.frame figcaption{font:12.5px/1.6 Manrope,sans-serif;opacity:.75;padding-top:6px}
+.p2 .cols{font-size:14.5px}
+.p2q{padding:6px 30px 30px}
+.q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:8px}
+.q4>div{border-top:2px solid var(--P);padding-top:8px}
+.q4 span{font:400 40px/1 'DM Serif Display',serif;color:var(--P);display:block}
+.q4 b{font:600 13px/1.6 Manrope,sans-serif;display:block;margin-top:4px}
+.q4 p{margin:2px 0 0;font-size:14.5px}
+.p3{background:var(--P);color:var(--c);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding:30px}
+.p3 .cols{font-size:14.5px}.p3 .cols p:first-child::first-letter{color:var(--c)}
+.p3ph{border:1px solid rgba(241,232,215,.6);padding:8px;align-self:stretch;min-height:280px}
+.brief{padding:22px 30px 28px}
+.br{display:grid;grid-template-columns:190px minmax(0,1fr) 260px;gap:18px;align-items:center;border-top:1px solid var(--r);padding:10px 0}
+.br b{font:600 14px/1.6 Manrope,sans-serif;color:var(--P)}.br p{margin:0;font-size:15px}
+.br .scale i{border-color:var(--c)}
+.slph{margin-top:auto;border-radius:8px;overflow:hidden;aspect-ratio:3/4}
+.h2h{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:6px 14px;align-items:center;font:13.5px/1.6 Manrope,sans-serif;margin-bottom:6px}
+.hc{background:rgba(241,232,215,.12);border-radius:8px;padding:10px 14px;margin-bottom:8px}.hc.win{background:var(--c);color:var(--k)}
+.hc b{font:400 26px/1.1 'DM Serif Display',serif;display:block}.hc small{opacity:.8}
+.hl{text-align:center;opacity:.85}
+.hv{display:flex;align-items:center;gap:8px;justify-content:flex-end;font-weight:700;font-variant-numeric:tabular-nums}
+.hv i{display:block;height:8px;border-radius:4px;background:var(--c);max-width:80%}
+.hv.r{justify-content:flex-start}.hv.r i{opacity:.4}
+.hm{text-align:right;font-weight:700}.hm.r{text-align:left;opacity:.8}
+.v3{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:30px;align-items:center}
+.v3n{font:400 110px/.9 'DM Serif Display',serif}.v3n small{font-size:36px;opacity:.6}
+.v3 p{margin:0;font-size:16.5px}
+.sc{width:100%;border-collapse:collapse;font:14px/1.9 Manrope,sans-serif}
+.sc th,.sc td{padding:4px 12px;border-top:1px solid rgba(241,232,215,.25);text-align:center}
+.sc th:first-child,.sc td:first-child{text-align:left}
+.sc th{font-weight:600;opacity:.85}
+.sc .w{background:var(--c);color:var(--k);font-weight:700}
+.sc tr.tot td{font-weight:700;border-top:2px solid rgba(241,232,215,.6)}
+.ph{position:relative;width:100%;height:100%;min-height:120px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:20px 22px;--l:rgba(241,232,215,.07);background:var(--b) repeating-linear-gradient(135deg,var(--l) 0 1px,transparent 1px 10px);color:var(--t)}
+.ph::before{content:'';position:absolute;inset:10px;border:1px solid currentColor;opacity:.22;pointer-events:none}
+.ph .cam{width:26px;height:26px;opacity:.7;margin-bottom:6px}
+.ph .phl{font:700 11px/1.4 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.ph em{font:italic 400 15px/1.5 Newsreader,serif;max-width:32ch;opacity:.9}
+.ph.duo{--b:#0b3a47;--t:#f1e8d7}.ph.for{--b:#173c2c;--t:#f1e8d7}.ph.mono{--b:#2a2622;--t:#f1e8d7}
+.ph.warm{--b:#d8cbb3;--t:#1c1a17;--l:rgba(28,26,23,.06)}
+.plt{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:start;margin-bottom:4px}
+.plph{aspect-ratio:3/4}
+.vd .vh{font:400 64px/1 'DM Serif Display',serif;margin:4px 0 10px}
+.stand{font:italic 400 21px/1.55 Newsreader,serif;margin:0 0 24px;max-width:58ch;opacity:.95}
+.essay .es{margin:0 0 18px}
+.essay h4{font:600 12.5px/1.6 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px;opacity:.85}
+.essay p{margin:0;font-size:16.5px;line-height:1.85}
+.dc .es:first-child p::first-letter{font:400 62px/.8 'DM Serif Display',serif;float:left;padding:8px 8px 0 0}
+.v1{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:34px;align-items:start}
+.essay{max-width:68ch}
+.side{display:grid;gap:14px}
+.vph{aspect-ratio:4/5;border-radius:4px;overflow:hidden}.vph.tall{aspect-ratio:3/4}
+.side .vc,.v3l .vc{grid-template-columns:auto minmax(0,1fr)}
+.mins{background:rgba(241,232,215,.08);border-radius:10px;padding:14px 16px;font:13px/1.6 Manrope,sans-serif}
+.mk{font-weight:700;margin-bottom:6px}
+.mr{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:3px 0}
+.mr div{position:relative;height:14px}
+.mr i{position:absolute;left:0;border-radius:3px}
+.b0{top:0;height:5px;background:rgba(241,232,215,.35)}.b1{bottom:0;height:7px;background:#f1e8d7}
+.mr b{text-align:right;font-variant-numeric:tabular-nums}.mr.me span,.mr.me b{font-weight:800}
+.mlg{display:flex;gap:16px;margin-top:6px;opacity:.85}.mlg span{display:flex;align-items:center;gap:6px}.mlg i{position:static;display:inline-block;width:16px;border-radius:3px}
+.vd.v2{padding:0}
+.v2hero{position:relative;height:380px}
+.v2hero .ph{position:absolute;inset:0}
+.v2t{position:absolute;inset:auto 0 0 0;padding:90px 30px 22px;background:linear-gradient(transparent,#1f4b37 75%)}
+.v2t .stand{margin-bottom:0}
+.v2b{padding:24px 30px 34px}
+.cols2{columns:2;column-gap:34px;max-width:none}
+.cols2 .es{break-inside:avoid}
+.v2b blockquote{break-inside:avoid;margin:6px 0 20px;padding:12px 0;border-top:2px solid #f1e8d7;border-bottom:2px solid #f1e8d7;font:400 27px/1.25 'DM Serif Display',serif}
+.kn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px;border-top:1px solid rgba(241,232,215,.3);padding-top:14px}
+.kn span{display:block;font:600 12.5px/1.6 Manrope,sans-serif;opacity:.8}.kn b{font:400 32px/1.1 'DM Serif Display',serif}
+.v3c{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:34px;align-items:start}
+.v3l .vh{font-size:50px}
+.esn{font:400 40px/1 'DM Serif Display',serif;float:left;width:44px;opacity:.7}
+.v3c .es{padding-left:0;border-top:1px solid rgba(241,232,215,.25);padding-top:12px}
+.v3c .es p{margin-left:44px}.v3c .es h4{margin-left:44px}
+.ft{background:#e6dcc8;color:var(--k)}
+.fth{background:var(--F);color:var(--c);padding:34px 30px 26px}
+.fth .stand{margin-bottom:18px}
+.fth .lab{font:italic 400 30px/1.2 'DM Serif Display',serif;letter-spacing:0;text-transform:none;opacity:.9}
+.fth .vh{font-size:56px;line-height:1.05;margin:0 0 var(--s3)}
+.fth .kn{border-top-color:rgba(241,232,215,.35)}
+.ftb{padding:34px 30px 44px}
+.col{max-width:66ch;margin:0 auto}
+.ft .fh{font:400 30px/1.15 'DM Serif Display',serif;color:var(--F);margin:30px 0 10px;display:flex;align-items:baseline;gap:12px}
+.ft .col:first-child .fh{margin-top:0}
+.fh span{font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.1em;border-top:2px solid var(--F);padding-top:6px}
+.ft p{font-size:17px;line-height:1.85;margin:0 0 6px}
+.dcap::first-letter{font:400 66px/.8 'DM Serif Display',serif;float:left;padding:8px 10px 0 0;color:var(--F)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:820px;margin:26px auto 8px}
+.four div{border-top:4px solid var(--r);padding:10px 12px;background:var(--c);border-radius:0 0 6px 6px;font:13px/1.6 Manrope,sans-serif;display:grid}
+.four b{font:400 21px/1.2 'DM Serif Display',serif}.four small{opacity:.7}
+.four .w{background:var(--F);color:var(--c);border-top-color:var(--F)}
+.wide{margin:34px -30px 26px}
+.wph{aspect-ratio:21/8}
+.wide figcaption{font:12.5px/1.6 Manrope,sans-serif;opacity:.75;padding-top:8px}
+.ft .mins{background:var(--c);margin:18px 0 4px}
+.ft .b0{background:rgba(31,75,55,.3)}.ft .b1{background:var(--F)}
+.pq{max-width:46ch;margin:38px auto;padding:18px 0;border-top:2px solid var(--F);border-bottom:2px solid var(--F);text-align:center;font:400 32px/1.25 'DM Serif Display',serif;color:var(--F)}
+.split{display:grid;grid-template-columns:minmax(0,66ch) 270px;gap:30px;justify-content:center;align-items:start}
+.split aside{margin-top:30px}
+.ft .vc{background:var(--c)}
+.ac{font:13px/1.7 Manrope,sans-serif!important;opacity:.8;margin-top:10px!important}
+.sign{margin-top:26px;border-top:2px solid var(--F);padding-top:10px;font:700 13px/1.6 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--F)}
+/* no trailing words: balance short display text, pretty-wrap body text */
+h1,h2,h3,h4,.big,.vh,.stand,.pq,.dek,.lab,figcaption,.ph em,.sl .h,.sl .t,.fact p,.q4 p,.why p,.four span{text-wrap:balance}
+p,li,dd,.essay p{text-wrap:pretty}
+.pf{background:#e6dcc8;color:var(--k)}
+.pfh{background:var(--P);color:var(--c);padding:34px 30px 26px}
+.pf .lab{font:italic 400 30px/1.2 'DM Serif Display',serif;opacity:.9}
+.pf .vh{font:400 56px/1.05 'DM Serif Display',serif;margin:0 0 var(--s3);color:var(--c)}
+.pf .vh i{color:inherit}
+.pf .stand{margin-bottom:18px}
+.pf .kn{border-top-color:rgba(241,232,215,.35)}.pf .kn b{font-size:24px}
+.pf .fh{font:400 30px/1.15 'DM Serif Display',serif;color:var(--P);margin:30px 0 10px;display:flex;align-items:baseline;gap:12px}
+.pf .col:first-child .fh{margin-top:0}
+.pf .fh span{border-top-color:var(--P)}
+.pf p{font-size:17px;line-height:1.85;margin:0 0 6px}
+.pf .dcap::first-letter{color:var(--P)}
+.pf .pq{border-color:var(--P);color:var(--P)}
+.pbox{background:var(--c);border-radius:10px;padding:14px 16px;margin:16px 0 6px;font:13px/1.6 Manrope,sans-serif}
+.pbox .mk{font-weight:700;margin-bottom:8px}
+.lr{display:grid;grid-template-columns:104px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:2px 0}
+.lr div{height:8px;border-radius:4px;background:var(--r)}.lr i{display:block;height:100%;border-radius:4px;background:var(--P)}
+.lr b{text-align:right;font-variant-numeric:tabular-nums}
+.pbox .ends{gap:8px}
+.pbox .scale i{border-color:var(--c)}
+.pf .p1{height:440px}.pf .p1t{padding-bottom:28px}
+.pc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:30px;align-items:start}
+.pcols{columns:2;column-gap:30px}.pcols .fh{break-after:avoid;margin-top:0}.pcols p{margin-bottom:18px}
+.pq.sm{font-size:24px;margin:4px 0 20px;break-inside:avoid}
+.brief2 .kick{margin-bottom:6px}
+.kn.stack{grid-template-columns:1fr 1fr;color:var(--k);border-top:1px solid var(--r)}.kn.stack b{font-size:20px}
+.p3b{background:var(--P);color:var(--c);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding:34px 30px}
+.p3img{min-height:300px}
+.grid5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.g5{background:var(--c);border-radius:10px;padding:18px 20px}
+.g5 .fh{margin-top:0!important;font-size:26px}
+.g5 .pbox{background:#e6dcc8}
+.g5.wide2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+.g5.wide2 .fh,.g5.wide2 p{grid-column:1}.g5.wide2 .pbox{grid-column:2;grid-row:1/span 2;margin-top:0}
+.g5 .dcap::first-letter{float:none;font:inherit;padding:0}
+/* spacing scale for titles: label→title s1, title→text s3, section break above a heading s5 */
+.pg{--s1:10px;--s2:16px;--s3:22px;--s4:32px;--s5:48px}
+.fth .lab,.pf .lab{margin-bottom:var(--s1)}
+.fth .stand,.pf .stand{margin:0 0 var(--s4)}
+.ft .fh,.pf .fh{margin:var(--s5) 0 var(--s2)}
+.ft .col:first-child .fh,.pf .col:first-child .fh,.g5 .fh,.pcols .fh{margin-top:0}
+.pl h3{margin:0}.plh{margin-bottom:var(--s3)}
+.blurb{margin:0 0 var(--s4)}
+.pq{margin:var(--s5) auto}
+.pbox{margin:var(--s3) 0 var(--s2)}
+.wide{margin:var(--s5) -30px var(--s4)}
+/* slide strip */
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.sl{--P:#0b3a47;--F:#1f4b37;flex:0 0 220px;scroll-snap-align:start;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--P);color:#f1e8d7;padding:18px 16px;display:flex;flex-direction:column;gap:8px}
+.sl.v{background:var(--F)}
+.sl .no{font:600 11.5px/1.4 Manrope,sans-serif;opacity:.8}
+.sl .h{font:400 28px/1.03 'DM Serif Display',serif}
+.sl .t{font-size:13px;line-height:1.75;opacity:.92}
+.sl .ill{margin-top:auto;width:100%;height:auto}
+.sl .card{margin-top:auto;background:#f1e8d7;color:#1c1a17;border-radius:8px;padding:10px;display:grid;justify-items:center;gap:1px}
+.sl .card b{font:400 19px/1.1 'DM Serif Display',serif}
+.sl .card span{font-size:11.5px;opacity:.75;text-align:center}
+.sl ol{margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.75}
+.sbtn{display:flex;gap:10px;margin-top:6px}
+.sbtn button{font:600 14px/1 Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.sbtn button:focus-visible{outline:3px solid var(--mute);outline-offset:2px}
+
+/* verdict scout card */
+.fth.wc{padding-top:48px;padding-bottom:68px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center}
+.vst{position:relative;width:288px;aspect-ratio:340/480;perspective:1200px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;opacity:0;transform:translateY(40px) rotateX(-18deg);transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.vst.in{opacity:1;transform:none}
+.vfl{position:absolute;inset:0;animation:vfl 6s ease-in-out infinite;animation-play-state:paused}.vst.in .vfl{animation-play-state:running}
+@keyframes vfl{50%{transform:translateY(-7px)}}
+.vcd{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.vst.flip .vcd{transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.vfa{position:absolute;inset:0;border-radius:20px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(155deg,#124c5c,#0b3a47 45%,#072a34);color:var(--c);box-shadow:inset 0 0 0 1px rgba(241,232,215,.22),inset 0 0 0 7px rgba(8,46,57,.9),inset 0 0 0 8px rgba(233,217,180,.35),0 18px 40px rgba(4,20,16,.35)}
+.vfa.bk{transform:rotateY(180deg);background:linear-gradient(155deg,#e9e0cd,#f1e8d7 50%,#e3d7bf);color:var(--k);box-shadow:inset 0 0 0 1px rgba(28,26,23,.15),inset 0 0 0 7px #f1e8d7,inset 0 0 0 8px rgba(11,58,71,.3),0 18px 40px rgba(4,20,16,.35)}
+.vfa .in{position:absolute;inset:17px;display:flex;flex-direction:column}
+.vfa .hd{display:flex;justify-content:space-between;align-items:flex-start;font:700 10px/1.5 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.vfa .bdg{width:32px;height:38px}
+.vfa .cpz{width:76%;margin:6px auto 0;display:block}
+.vfa h5{font:400 31px/1.05 'DM Serif Display',serif;margin:auto 0 4px}
+.vfa .mt{font:600 11.5px/1.6 Manrope,sans-serif;opacity:.8}
+.vfa .cf{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(241,232,215,.25);margin-top:10px;padding-top:10px}
+.vfa .cf b{font:400 50px/.9 'DM Serif Display',serif;color:#e9d9b4}
+.vfa .cf small{font:700 10px/1.4 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.vfa .gl{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(farthest-corner circle at var(--mx,30%) var(--my,20%),rgba(255,250,235,.42) 0%,rgba(255,250,235,.1) 30%,rgba(0,0,0,.16) 90%);mix-blend-mode:overlay;opacity:.7;transition:opacity .4s}
+.vfa .ho{position:absolute;inset:0;pointer-events:none;border-radius:inherit;mix-blend-mode:color-dodge;opacity:0;transition:opacity .4s;background:linear-gradient(var(--ang,115deg),transparent 30%,rgba(120,220,255,.22) 42%,rgba(255,240,150,.24) 50%,rgba(255,140,180,.18) 58%,transparent 70%);background-size:200% 200%;background-position:var(--px,50%) var(--py,50%)}
+.vst.hov .vfa.fr .ho{opacity:.8}
+.vfa.bk .gl{mix-blend-mode:soft-light;opacity:.4}
+.vfa .bars{display:grid;gap:7px;margin:14px 0 auto}
+.vfa .bars div{display:grid;grid-template-columns:84px 1fr 24px;align-items:center;gap:9px;font:600 11.5px/1.2 Manrope,sans-serif}
+.vfa .bars i{display:block;height:6px;border-radius:3px;background:#ddd0b6;overflow:hidden}.vfa .bars i span{display:block;height:100%;background:var(--P);border-radius:3px}
+.vfa .bars b{text-align:right;font-variant-numeric:tabular-nums}
+.vfa .vq{background:var(--F);color:var(--c);border-radius:11px;padding:11px 13px;font:400 14.5px/1.5 Newsreader,serif;text-wrap:balance}
+.vfa .vq strong{display:block;font:700 10px/1.4 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px;opacity:.85}
+.vsh{position:absolute;left:10%;right:10%;bottom:-7%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(4,20,16,.55),rgba(4,20,16,0));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vhint{position:absolute;left:0;right:0;bottom:-44px;text-align:center;font:600 10.5px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+@media (max-width:1200px){.fth.wc{gap:32px}.vst{width:236px}.vfa h5{font-size:26px}.vfa .cf b{font-size:42px}.vfa .bars div{grid-template-columns:70px 1fr 22px;font-size:10.5px}.vfa .vq{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.vst{transition:none;opacity:1;transform:none}.vfl{animation:none}.vcd{transition:none}}
+.anim .wph,.anim .plph{overflow:hidden}.anim .wd{display:inline-block;will-change:transform}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+:root{--p0:#47491b;--p1:#6d1f3a;--p2:#8a4a23;--p3:#4a3b7a}
+.pl{position:relative;border-top:0}
+.pl::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:var(--pc)}
+.pl .plh .num,.pl .fit{color:var(--pc)}
+.pl .tagp{background:var(--pc)}
+.pl .ph.warm{--b:var(--pc);--t:#f1e8d7;--l:rgba(241,232,215,.08)}
+.pl .blk{border-left:3px solid var(--pc)}
+.pl .kick,.pl .bw b{color:var(--pc)}
+.pl .car{border-left-color:var(--pc)}.pl .car li::before{background:var(--pc)}
+.pl,.pl::before,.pl .tagp,.pl .ph,.four div{transition:background-color .35s,border-color .35s,color .35s}
+.four div{border-top-color:var(--pc)}
+.four .w{border-top-color:var(--pc)}
+.pcp{padding:22px 30px 20px;background:var(--c);border-top:1px solid var(--r)}
+.pcpt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:12px}
+.pcpt b{font:400 22px/1.2 'DM Serif Display',serif}.pcpt span{font:13px/1.5 Manrope,sans-serif;opacity:.75}
+.pcpg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pcps{background:var(--tP);border-radius:12px;padding:12px}
+.pcpl{display:flex;align-items:center;gap:8px;font:700 13px/1.2 Manrope,sans-serif;margin-bottom:10px}
+.pcpl i{width:16px;height:16px;border-radius:50%;flex:none}
+.pcpl small{margin-left:auto;font-weight:600;opacity:.65}
+.pcpw{display:flex;flex-wrap:wrap;gap:6px}
+.pcpw button{width:24px;height:24px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 0 0 2px var(--tP) inset}
+.pcpw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--tP) inset,0 0 0 2px var(--k)}
+.pcpw button:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.pl,.pl::before,.pl .tagp,.pl .ph,.four div{transition:none}}
+
+.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:980px;margin:6px auto 0}
+.b3c{background:var(--c);border-radius:12px;padding:18px 18px 16px;font:13px/1.6 Manrope,sans-serif;display:flex;flex-direction:column}
+.b3h{font:400 21px/1.2 'DM Serif Display',serif;margin-bottom:8px;text-wrap:balance}
+.b3h span{display:block;font:700 11.5px/1 Manrope,sans-serif;letter-spacing:.1em;color:var(--P);border-top:2px solid var(--F);padding-top:6px;width:max-content;margin-bottom:10px}
+.b3c p{font:15px/1.55 Newsreader,Georgia,serif;margin:0 0 12px;text-wrap:pretty}
+.b3w{display:grid;gap:3px;margin-top:auto}
+.b3w div{display:grid;grid-template-columns:84px minmax(0,1fr) 20px;gap:8px;align-items:center;font-size:11.5px}
+.b3w i{height:6px;border-radius:3px;background:var(--r);display:block}.b3w u{display:block;height:100%;border-radius:3px;background:var(--P)}
+.b3w b{text-align:right;font-variant-numeric:tabular-nums}
+.b3c small{font-size:11px;opacity:.6;margin-top:6px}
+.b3c .scale{margin-top:auto}.b3c .scale i{border-color:var(--c)}
+.b3c .ends{gap:6px;font-size:11.5px}
+</style>
+<link rel="stylesheet" href="../../lib/site.css"><link rel="stylesheet" href="../../lib/mock.css">
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Report page, locked</h1>
+<div class="rule"><span><i style="background:#0b3a47"></i>Petrol: hook, gap, ranked list, the four picks</span><span><i style="background:#1f4b37"></i>Forest: the verdict, and only the verdict</span></div>
+<p class="lead">The full report as agreed: the problem as a feature in petrol, the four players, and the verdict as a feature in forest. Titles now sit on one spacing scale, so each one has clear room above and below.</p>
+<div class="scroll"><div class="pg" id="pg"></div></div>
+<p class="cap">The full report page at desktop width, top to bottom. It scrolls sideways on a narrow screen.</p>
+<h2>The seven TikTok slides</h2>
+<div class="strip" id="strip" tabindex="0" aria-label="Slides"></div>
+<div class="sbtn"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+<p class="note">Sample content: Players A to D, their clubs, careers and numbers are made up. Photo frames are placeholders for licensed match photos.</p>
+</div></div>
+<script>
+{
+const M=['Dribbles','Key passes','Assists','Shots','Pass acc.','Duels won','Fouls drawn','Tackles'];
+const P=[
+ {n:'Player A',bl:"Player A, Club A's left-footed Dutch winger, has gone from academy prospect to first-team regular since breaking through in 2023. Nine goals and 14 assists last season, most of them made by cutting in from the right, put him among the Eredivisie's most productive creators at 21. His close control in tight spaces is why he's worth a look now, before the price catches up.",a:21,lg:'Eredivisie',tag:'Deep unknown',fit:87,mv:'€18m',tm:'€12m',p:[88,74,92,61,80,55,70,83],nat:'Netherlands',ft:'Left',ht:'1.76 m',club:'Club A',until:'2028',
+  car:[['2015–21','Club A academy'],['2021–23','Club A U21, 41 apps'],['2023–','Club A first team, 62 apps']]},
+ {n:'Player B',bl:"Player B, Club B's quick Brazilian winger, arrived in Portugal from the Série A in 2022 and has started almost every week since. Seven goals and nine assists last season came despite a hamstring problem that cost him six weeks in the spring. He wins more duels than most wingers his size, which makes him the safest bet of the four to settle fast.",a:23,lg:'Liga Portugal',tag:'Rising',fit:84,mv:'€26m',tm:'€30m',p:[70,85,66,78,72,81,64,75],nat:'Brazil',ft:'Left',ht:'1.72 m',club:'Club B',until:'2027',
+  car:[['2019–22','Brazilian Série A club, 58 apps'],['2022–','Club B, 87 apps'],['2024','Brazil U23, 6 caps']]},
+ {n:'Player C',bl:"Player C, Club C's Belgian winger, took the long road: two seasons on loan in the second tier before coming home to break into the first team in 2024. Six goals and eight assists last season is a modest return, but he draws fouls and creates chances at a rate few in the league can match. At about €6m, he's the bargain of the list if the jump doesn't come too soon.",a:22,lg:'Belgian Pro League',tag:'Deep unknown',fit:81,mv:'€9m',tm:'€6m',p:[62,79,84,70,58,77,81,60],nat:'Belgium',ft:'Left',ht:'1.80 m',club:'Club C',until:'2026',
+  car:[['2018–22','Club C academy'],['2022–24','Loan, Belgian second tier, 54 apps'],['2024–','Club C, 49 apps']]},
+ {n:'Player D',bl:"Player D, Club D's German international, is the finished article: 118 games, a starting place in the Bundesliga and nine caps by 24. Twelve goals and ten assists last season, with the best tackling numbers of any winger here, show a player who works both ways. He's the best fit on paper, but at around €55m he's a big coup, not the long-term buy Arsenal are after.",a:24,lg:'Bundesliga',tag:'Proven',fit:90,mv:'€48m',tm:'€55m',p:[91,82,76,88,85,70,79,90],nat:'Germany',ft:'Left',ht:'1.78 m',club:'Club D',until:'2029',
+  car:[['2018–21','2. Bundesliga club, 66 apps'],['2021–','Club D, 118 apps'],['2023–','Germany, 9 caps']]}];
+const bw=k=>{const o=k.p.map((v,i)=>[v,M[i]]).sort((x,y)=>y[0]-x[0]);return {b:o.slice(0,2),w:o.slice(-2).reverse()}};
+const pz=(p,sz,col)=>{const c=sz/2,r0=sz/2-3,n=p.length,f=x=>x.toFixed(1);let s='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2-.05,
+ arc=r=>`M${f(c)},${f(c)} L${f(c+r*Math.cos(a0))},${f(c+r*Math.sin(a0))} A${f(r)},${f(r)} 0 0 1 ${f(c+r*Math.cos(a1))},${f(c+r*Math.sin(a1))} Z`;
+ s+=`<path d="${arc(r0)}" fill="#d8cbb3"/><path d="${arc(r0*p[i]/100)}" fill="${col}"/>`}
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true">${s}</svg>`};
+const pzL=(p,sz,col)=>{const px=84,py=30,W=sz+px*2,H=sz+py*2,c=W/2,cy=H/2,r0=sz/2-3,n=p.length,f=x=>x.toFixed(1);let s='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2-.05,am=(a0+a1)/2,
+ arc=r=>`M${f(c)},${f(cy)} L${f(c+r*Math.cos(a0))},${f(cy+r*Math.sin(a0))} A${f(r)},${f(r)} 0 0 1 ${f(c+r*Math.cos(a1))},${f(cy+r*Math.sin(a1))} Z`;
+ const lx=c+(r0+14)*Math.cos(am),ly=cy+(r0+14)*Math.sin(am),anc=Math.abs(Math.cos(am))<.3?'middle':(Math.cos(am)>0?'start':'end');
+ s+=`<path d="${arc(r0)}" fill="#d8cbb3"/><path d="${arc(r0*p[i]/100)}" style="fill:${col}"/><text x="${f(lx)}" y="${f(ly+4)}" text-anchor="${anc}" font-family="Manrope,sans-serif" font-size="10.5" font-weight="600" fill="#1c1a17" fill-opacity=".8">${M[i]} ${p[i]}</text>`}
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Percentiles: ${p.map((v,i)=>M[i]+' '+v).join(', ')}">${s}</svg>`};
+const PET='#0b3a47',FOR='#1f4b37',V=P[0];
+const CR='#f1e8d7';
+// ground helper
+const ground=(w,y)=>`<path d="M0 ${y} H${w}" stroke="${CR}" stroke-opacity=".25" stroke-width="1.5"/>`;
+const lab=(x,y,t,sz,op)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="600" font-size="${sz}" fill="${CR}" fill-opacity="${op}">${t}</text>`;
+const photo=(m,cap='Match photo: a player looking dejected after a miss',lbl=true)=>`<div class="ph ${m}" role="img" aria-label="Photo placeholder: ${cap}"><svg class="cam" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2.5h6L17 7h3v12H4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>${lbl?`<span class="phl">Photo</span><em>${cap}</em>`:''}</div>`;
+const FACTS=`<div class="fact"><b>Current situation</b><p>One elite starter on the right, cover that plays a different role.</p></div>
+<div class="fact"><b>What kind of winger</b><p>Inverted, right side, left foot. Creates before he shoots: dribbles, key passes, assists.</p></div>
+<div class="fact"><b>Coup or investment?</b><div class="scale"><i style="left:72%"></i></div><div class="ends"><span>Big coup</span><span>Long-term youngster</span></div><p>Leans youngster: a rotation player who grows into more.</p></div>
+<div class="fact"><b>Budget range</b><div class="scale"><u style="left:15%;width:45%"></u></div><div class="ends"><span>€0m</span><span>€100m</span></div><p>About €15m to €60m, wages under the senior band.</p></div>`;
+const STORY=`<p>Arsenal's right side runs through one player. When Saka is out or tired, the cover is either a direct runner or a wide forward, and neither cuts inside onto the left foot to make the final pass. The chances dry up on that side.</p><p>So this isn't about replacing a starter. It's about a second inverted winger who can start a third of the games now and push for more later, without blocking the academy route.</p>`;
+const PARTS=[["The situation", "Arsenal's right side runs through one player. Saka starts almost every league game, and when he's out or tired the cover is either a direct runner or a wide forward borrowed from the left."], ["Why a winger", "Neither of those options cuts inside onto the left foot to make the final pass, so the chances dry up on that side whenever Saka sits out. Across a season in three competitions, that's too much weight on one player."], ["What kind of winger", "An inverted winger for the right: left-footed, happy receiving wide and carrying the ball inside. He should create before he shoots, so the model weights dribbles, key passes and assists above shots."], ["Coup or investment", "This isn't about replacing a starter. Arsenal need someone who can start a third of the games now and grow into more, without blocking the academy route. That points to a young player on the way up rather than a big-name coup."], ["The budget", "Somewhere between €15m and €60m, with wages under the senior band. Anything above that only makes sense for a ready-made starter, and that isn't the job."]];
+const PQ="Saka can't play every minute, and nobody else does what he does.";
+const PSTAND="Right side, cuts onto the left foot, creates more than he shoots. Here's why Arsenal need one, and what kind.";
+const LOAD=[['Saka',2700],['Madueke',600],['Others',120]];
+const load=()=>`<div class="pbox"><div class="mk">Right-wing league minutes this season</div>${LOAD.map(r=>`<div class="lr"><span>${r[0]}</span><div><i style="width:${r[1]/2700*100}%"></i></div><b>${r[1].toLocaleString('en')}</b></div>`).join('')}</div>`;
+const TPL=[['Dribbles',22],['Key passes',20],['Assists',18],['Pass accuracy',10],['Shots',8],['Duels won',8],['Fouls drawn',8],['Tackles',6]];
+const tpl=()=>`<div class="pbox"><div class="mk">What the model looks for: weights out of 100</div>${TPL.map(r=>`<div class="lr"><span>${r[0]}</span><div><i style="width:${r[1]/22*100}%"></i></div><b>${r[1]}</b></div>`).join('')}</div>`;
+const coup=()=>`<div class="pbox"><div class="mk">Coup or investment?</div><div class="scale"><i style="left:72%"></i></div><div class="ends"><span>Big-name coup</span><span>Young player on the way up</span></div></div>`;
+const budget=()=>`<div class="pbox"><div class="mk">Budget range</div><div class="scale"><u style="left:15%;width:45%"></u></div><div class="ends"><span>€0m</span><span>€15m to €60m</span><span>€100m</span></div></div>`;
+const KEYS=`<div class="kn">${[['Role','Inverted winger'],['Side and foot','Right, left foot'],['Profile','Young, rising'],['Budget','€15m to €60m']].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
+const psec=(i,num=true)=>`<h4 class="fh">${num?`<span>0${i+1}</span>`:''}${PARTS[i][0]}</h4><p${i===0?' class="dcap"':''}>${PARTS[i][1]}</p>`;
+const BRIEF3=()=>`<div class="b3"><div class="b3c"><div class="b3h"><span>03</span>What Kind of Winger</div><p>Inverted, on the right, left-footed. He creates before he shoots.</p><div class="b3w">${TPL.map(r=>`<div><span>${r[0]}</span><i><u style="width:${r[1]/22*100}%"></u></i><b>${r[1]}</b></div>`).join('')}</div><small>Model weights out of 100</small></div>
+<div class="b3c"><div class="b3h"><span>04</span>Coup or Investment</div><p>A young player on the way up who starts a third of the games now, not a big-name coup.</p><div class="scale"><i style="left:72%"></i></div><div class="ends"><span>Big-name coup</span><span>On the way up</span></div></div>
+<div class="b3c"><div class="b3h"><span>05</span>The Budget</div><p>€15m to €60m, with wages under the senior band. More only buys a starter, and that isn't the job.</p><div class="scale"><u style="left:15%;width:45%"></u></div><div class="ends"><span>€0m</span><span>€15m to €60m</span><span>€100m</span></div></div></div>`;
+const PROB={
+ 1:()=>`<div class="pf"><div class="pfh"><div class="lab">The Problem</div><h2 class="vh">Solving Arsenal’s <i>Winger Problem</i></h2><p class="stand">${PSTAND}</p>${KEYS}</div>
+ <div class="ftb"><div class="col">${psec(0)}</div>
+ <figure class="wide"><div class="wph">${photo('duo')}</div><figcaption class="col">Match photo goes here: Saka or his cover, frustrated after a chance goes begging.</figcaption></figure>
+ <div class="col">${psec(1)}${load()}</div>
+ <blockquote class="pq">${PQ}</blockquote>
+ ${BRIEF3()}</div></div>`,
+ 2:()=>`<div class="pf"><div class="p1">${photo('duo')}<div class="p1t"><div class="lab" style="font:italic 400 26px/1.2 'DM Serif Display',serif">The Problem</div><h2 class="vh">Solving Arsenal’s <i>Winger Problem</i></h2><p class="stand" style="margin:0">${PSTAND}</p></div></div>
+ <div class="ftb pc"><div class="pcols">${PARTS.map((x,i)=>psec(i,false)).join('').replace('<h4 class="fh">Coup','<blockquote class="pq sm">'+PQ+'</blockquote><h4 class="fh">Coup')}</div>
+ <aside class="brief2"><div class="kick">The brief</div>${KEYS.replace('class="kn"','class="kn stack"')}${coup()}${budget()}${tpl()}</aside></div></div>`,
+ 3:()=>`<div class="pf"><div class="p3b"><div><div class="lab">The Problem</div><h2 class="vh">Solving Arsenal’s <i>Winger Problem</i></h2><p class="stand">${PSTAND}</p>${KEYS}</div><div class="p3img">${photo('duo')}</div></div>
+ <div class="ftb"><div class="grid5">${[load,null,tpl,coup,budget].map((f,i)=>`<div class="g5${i===0?' wide2':''}">${psec(i)}${f?f():''}</div>`).join('').replace('<div class="g5"><h4 class="fh"><span>02','<div class="g5 q"><h4 class="fh"><span>02')}</div>
+ <blockquote class="pq">${PQ}</blockquote></div></div>`};
+const PCOL=[['Olive','#47491b'],['Claret','#6d1f3a'],['Slate','#3e5566'],['Violet','#4a3b7a'],['Copper','#8a4a23'],['Rose','#8a4458'],['Sage','#56664a']];
+const PDEF=[0,1,2,3];
+const PCP=()=>`<div class="pcp" role="group" aria-label="Player colours"><div class="pcpt"><b>Player Colours</b><span>Every Player A, B, C and D gets the same colour in every report. Tap a swatch to try another.</span></div><div class="pcpg">${['A','B','C','D'].map((l,i)=>`<div class="pcps" data-i="${i}"><div class="pcpl"><i style="background:var(--p${i})"></i>Player ${l}<small id="pcn${i}">${PCOL[PDEF[i]][0]}</small></div><div class="pcpw">${PCOL.map((c,j)=>`<button type="button" data-i="${i}" data-j="${j}" aria-pressed="${PDEF[i]===j}" aria-label="${c[0]} for Player ${l}" title="${c[0]}" style="background:${c[1]}"></button>`).join('')}</div></div>`).join('')}</div></div>`;
+const PLAYERS=()=>`${P.map((k,i)=>{const x=bw(k);return `<div class="pl${i%2?'':' alt'}" style="--pc:var(--p${i})"><div class="plt"><div class="plph">${photo('warm',`${k.n}: portrait or action shot`)}</div><div><div class="plh"><div class="num">${i+1}</div><div><h3>${k.n}</h3><small>${k.club} · ${k.lg}</small></div><span class="tagp">${k.tag}</span></div><p class="blurb">${k.bl}</p></div></div>
+<div class="plb"><div class="blk"><div class="kick">Stats</div><div class="stats">${pzL(k.p,160,'var(--pc)')}<div><div class="fit">${k.fit}<small> / 100</small></div><div style="font:12.5px/1.6 Manrope,sans-serif;opacity:.75">fit for the role</div>
+<dl class="vals"><dt>Model value</dt><dd>${k.mv}</dd><dt>Market value</dt><dd>${k.tm}</dd></dl>
+<div class="bw"><b>Best:</b> ${x.b.map(m=>m[1]).join(', ')}<br><b>Weakest:</b> ${x.w.map(m=>m[1]).join(', ')}</div></div></div></div>
+<div class="blk"><div class="kick">Profile</div><dl class="prof"><dt>Nationality</dt><dd>${k.nat}</dd><dt>Age</dt><dd>${k.a}</dd><dt>Foot</dt><dd>${k.ft}</dd><dt>Height</dt><dd>${k.ht}</dd><dt>Contract</dt><dd>until ${k.until}</dd></dl>
+<div class="kick">Career</div><ul class="car">${k.car.map(c=>`<li><span>${c[0]}</span>${c[1]}</li>`).join('')}</ul></div></div></div>`}).join('')}
+<div class="sec" style="border-top:1px solid var(--r);padding-top:22px">The rest of the top 20</div>
+<div class="rank"><table><thead><tr><th>Player</th><th class="n">Age</th><th>League</th><th>Fit</th><th class="n">Score</th></tr></thead><tbody>${[['Player E',20,'Ligue 1',79],['Player F',22,'Serie A',78],['Player G',19,'Brasileirão',77]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td><td style="width:40%"><div class="bar"><i style="width:${r[3]}%"></i></div></td><td class="n">${r[3]}</td></tr>`).join('')}</tbody></table></div>
+`;
+const D=P[3];
+const ESSAY=[["Why him, not the other three", "Player D is the better player today. He scores 90 for fit against Player A's 87, and he has 118 Bundesliga games behind him. But Arsenal aren't shopping for a starter. Player D would cost around €55m and would expect to play every week, and the minutes on the right belong to Saka. Player B is quick and strong in the duel, but he's priced above what the model thinks he's worth. Player C is the cheapest of the four, yet he's a season further from being ready. Player A is the only one who fits the role, the budget and the timeline at the same time."], ["What he would do", "Arsenal's right winger holds the width early, then comes inside onto his left foot once the full-back overlaps. That's already Player A's game at Club A: most of his chances start with him receiving wide, beating one man and cutting in to find a runner at the far post. His assists and dribbles both sit near the top of his league, and those are exactly the two things Arsenal lose when Saka sits out."], ["Whose minutes he takes", "In year one he takes the minutes that now go to Madueke and to stand-ins from the left side: roughly 900 league minutes plus most of the cup games. That lets Saka rest without the right side changing shape. Madueke stays useful as a direct option off the bench, but he stops being the default cover for a role he doesn't naturally play."], ["The risks", "They're real. The Eredivisie is a big step below the Premier League, and his weakest numbers, duels won and shooting, are the ones stronger full-backs will test. He's 21 and has never played a full season of senior football at this level. The plan is built around that: he isn't asked to start every week, he gets a full pre-season, and he plays the cup games where the gap to the opponent is smaller."], ["The call", "At around €12m to €18m, the downside is small. If he needs a year to settle, Arsenal have a squad player who cost less than a third of Player D. If he settles quickly, they have Saka's long-term partner on the right and a player whose value should rise. Sign him."]];
+const STAND="He's the closest thing to the profile Arsenal need, at a price that leaves room for mistakes.";
+const QUOTE="The only one of the four who fits the role, the budget and the timeline at the same time.";
+const essay=(num)=>ESSAY.map((e,i)=>`<section class="es">${num?`<span class="esn">${i+1}</span>`:''}<h4>${e[0]}</h4><p>${e[1]}</p></section>`).join('');
+const MIN=[['Saka',2700,2300],['Player A',0,900],['Madueke',600,220],['Others',120,0]];
+const minutes=()=>`<div class="mins"><div class="mk">Right-wing league minutes</div>${MIN.map(r=>`<div class="mr${r[0]===V.n?' me':''}"><span>${r[0]}</span><div><i class="b0" style="width:${r[1]/2700*100}%"></i><i class="b1" style="width:${r[2]/2700*100}%"></i></div><b>${r[2]}</b></div>`).join('')}<div class="mlg"><span><i class="b0"></i>This season</span><span><i class="b1"></i>Year one with him</span></div></div>`;
+const card=()=>`<div class="vc">${pz(V.p,96,FOR)}<div><b>${V.n}</b><dl><dt>Fit score</dt><dd>${V.fit}</dd><dt>Model value</dt><dd>${V.mv}</dd><dt>Market value</dt><dd>${V.tm}</dd></dl></div></div>`;
+
+const cpz=(p)=>{const c=50,r0=48,n=p.length,f=x=>x.toFixed(2);let o='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2-.05,
+ arc=r=>`M${c},${c} L${f(c+r*Math.cos(a0))},${f(c+r*Math.sin(a0))} A${f(r)},${f(r)} 0 0 1 ${f(c+r*Math.cos(a1))},${f(c+r*Math.sin(a1))} Z`;
+ o+=`<path d="${arc(r0)}" fill="rgba(241,232,215,.1)"/><path d="${arc(r0*p[i]/100)}" fill="#e9d9b4"/>`}
+ return `<svg class="cpz" viewBox="-2 -2 104 104" aria-hidden="true"><circle cx="50" cy="50" r="49.5" fill="none" stroke="rgba(241,232,215,.25)"/>${o}</svg>`};
+const crest=(a,b,ini)=>`<svg class="bdg" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2L37 7V22C37 33 29.5 40.5 20 44C10.5 40.5 3 33 3 22V7Z" fill="${a}" stroke="${b}" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 11L32 11" stroke="${b}" stroke-width="1.2" opacity=".6"/><text x="20" y="25" font-family="Manrope" font-weight="800" font-size="11" fill="${b}" text-anchor="middle" dominant-baseline="central">${ini}</text></svg>`;
+const scard=()=>`<div class="vst" role="button" tabindex="0" aria-pressed="false" aria-label="${V.n} scout card. Press to flip to his percentiles."><div class="vfl"><div class="vcd">
+<div class="vfa fr"><div class="in"><div class="hd"><span>Scout report<br>No. 1 · Right wing</span>${crest('#db0007','#f1e8d7','AFC')}</div>${cpz(V.p)}<h5>${V.n}</h5><div class="mt">${V.club} · ${V.lg} · ${V.a} · ${V.tm}</div><div class="cf"><small>Model fit<br>for Arsenal</small><b>${V.fit}</b></div></div><div class="ho"></div><div class="gl"></div></div>
+<div class="vfa bk"><div class="in"><div class="hd"><span>${V.n}<br>Percentiles vs wingers</span><span>Fit ${V.fit}</span></div><div class="bars">${M.map((m,i)=>`<div><span>${m}</span><i><span style="width:${V.p[i]}%"></span></i><b>${V.p[i]}</b></div>`).join('')}</div><div class="vq"><strong>The call</strong>${QUOTE}</div></div><div class="gl"></div></div>
+</div></div><div class="vsh"></div><div class="vhint">Tilt it · tap to flip</div></div>`;
+const initCard=()=>{const st=document.querySelector('.vst');if(!st)return;const cd=st.querySelector('.vcd'),sh=st.querySelector('.vsh'),fa=st.querySelectorAll('.vfa');
+ const RMQ=matchMedia('(prefers-reduced-motion: reduce)').matches;let fl=false,tx=0,ty=0,raf=0;
+ const draw=()=>{raf=0;cd.style.transform=`rotateX(${-ty*12}deg) rotateY(${tx*16+(fl?180:0)}deg)`;sh.style.transform=`translateX(${-tx*18}px) scaleX(${1-Math.abs(ty)*.1})`;
+  const mx=50+tx*45,my=50+ty*45;fa.forEach(el=>{el.style.setProperty('--mx',mx+'%');el.style.setProperty('--my',my+'%');el.style.setProperty('--px',(50+tx*50)+'%');el.style.setProperty('--py',(50+ty*50)+'%');el.style.setProperty('--ang',(115+tx*25)+'deg')})};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+ st.addEventListener('pointermove',e=>{if(RMQ||e.pointerType==='touch')return;const r=st.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));ty=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));st.classList.add('hov');cd.style.transition='transform .25s ease-out';req()});
+ st.addEventListener('pointerleave',()=>{tx=ty=0;st.classList.remove('hov');cd.style.transition='';req()});
+ const flip=()=>{fl=!fl;st.classList.toggle('flip',fl);st.setAttribute('aria-pressed',String(fl));cd.style.transition='';req()};
+ st.addEventListener('click',flip);st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+ new IntersectionObserver((es,o)=>{es.forEach(en=>{st.classList.toggle('in',en.isIntersecting||st.classList.contains('seen'));if(en.isIntersecting)st.classList.add('seen')})},{threshold:.25}).observe(st);
+ draw()};
+const VERD={1:()=>{const E=ESSAY,sec=(i)=>`<h4 class="fh"><span>0${i+1}</span>${E[i][0]}</h4><p${i===0?' class="dcap"':''}>${E[i][1]}</p>`;
+ return `<div class="ft"><div class="fth wc"><div><div class="lab">The Verdict</div><h3 class="vh">Sign Player A</h3><p class="stand">${STAND}</p>
+ <div class="kn">${[['Fit',V.fit+'/100'],['Model value',V.mv],['Market value',V.tm],['Year-one minutes','about\u00a0900']].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div></div>${scard()}</div>
+ <div class="ftb"><div class="col">${sec(0)}</div>
+ <div class="four">${P.map((k,i)=>`<div class="${k===V?'w':''}" style="--pc:var(--p${i})"><b>${k.n}</b><span>Fit ${k.fit} · ${k.tm}</span><small>${k.a} · ${k.tag}</small></div>`).join('')}</div>
+ <div class="col">${sec(1)}</div>
+ <figure class="wide"><div class="wph">${photo('for',`${V.n} cutting inside from the right: wide action shot`)}</div><figcaption class="col">${V.n} receiving wide on the right, the move Arsenal miss when Saka is out. Photo placeholder.</figcaption></figure>
+ <div class="col">${sec(2)}${minutes()}</div>
+ <blockquote class="pq">${QUOTE}</blockquote>
+ <div class="split"><div>${sec(3)}</div><aside>${card()}<p class="ac">His two weakest numbers, duels won and shots, are the risk. Both sit just above average.</p></aside></div>
+ <div class="col">${sec(4)}<div class="sign">Verdict: sign ${V.n}</div></div></div></div>`}};
+const NAV=`<div class="nav"><b>Taktikos</b><span>Reports · Build Your Own · Method · About</span></div>`,FOOT=`<div class="foot"><span>Data: API-Football, Understat. Market values: Transfermarkt.</span><span>Report no. 1</span></div>`;
+const state={p:'1',v:'1'};
+const render=()=>{document.getElementById('pg').innerHTML=NAV+PROB[state.p]()+PLAYERS()+VERD[state.v]()+FOOT;initCard();
+ document.querySelectorAll('.opts button').forEach(b=>b.setAttribute('aria-pressed',String(state[b.dataset.g]===b.dataset.v)))};
+document.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{state[b.dataset.g]=b.dataset.v;render()}));
+render();
+const slides=[
+ {h:'Arsenal have a <i>problem</i>',t:' ',art:1},
+ {h:'The gap',t:'They need an inverted winger: dribbles, key passes and assists first, shooting second. Under 25, under €60m.'},
+ ...P.map((k,i)=>({card:k,no:i+1})),
+ {v:true,h:'Verdict: sign Player A',t:'Similar fit to Player D, a third of the price.',card:V}
+];
+document.getElementById('strip').innerHTML=slides.map((s,i)=>`<div class="sl${s.v?' v':''}"><div class="no">${i+1} of 7${s.v?' · verdict':''}</div>
+ ${s.h?`<div class="h">${s.h}</div>`:`<div class="h">Pick ${s.no}</div>`}${s.t?`<div class="t">${s.t}</div>`:`<div class="t">${s.card.a} · ${s.card.lg} · ${s.card.tag}</div>`}
+ ${s.art?`<div class="slph">${photo('duo','',false)}</div>`:''}${s.card?`<div class="card">${pz(s.card.p,104,s.v?FOR:PET)}<b>${s.card.n}</b><span>fit ${s.card.fit} · model ${s.card.mv} · market ${s.card.tm}</span></div>`:''}</div>`).join('');
+const st=document.getElementById('strip');
+const go=d=>st.scrollBy({left:d*234,behavior:'smooth'});
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+}
+</script>
+<script src="../../lib/gsap.min.js"></script><script src="../../lib/ScrollTrigger.min.js"></script>
+<script>
+/* Report motion: reveals, drawn charts, counters, photo parallax. The scout card keeps its own motion. */
+(()=>{
+if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+gsap.registerPlugin(ScrollTrigger);
+document.documentElement.classList.add('anim');
+const $=(s,r=document)=>[...r.querySelectorAll(s)];
+const notCard=el=>!el.closest('.vst');
+/* smooth scroll on Mac, native touch on iPad */
+if(window.Lenis){const lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+/* split headings and pull quotes into words */
+const split=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ts=[];while(w.nextNode())ts.push(w.currentNode);
+ ts.forEach(t=>{const f=document.createDocumentFragment();t.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const s=document.createElement('span');s.className='wd';s.textContent=p;f.appendChild(s)});t.replaceWith(f)});return $('.wd',el)};
+$('.vh, .pq').filter(notCard).forEach(el=>{const ws=split(el);gsap.set(ws,{autoAlpha:0,y:'.45em'});
+ ScrollTrigger.create({trigger:el,start:'top 97%',once:true,onEnter:()=>gsap.to(ws,{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.045})})});
+/* soft rise for text and blocks */
+const R=$('.pfh > :not(.vh), .fth.wc > div:first-child > :not(.vh), .kn > div, .ftb .fh, .ftb .col > p, .ftb .split > div > p, .ftb aside > *, .pbox > .mk, .mins > .mk, .mlg, .four > div, .b3c, .plt, .blk, .rank tr, .sec, figcaption, .sl').filter(notCard);
+gsap.set(R,{autoAlpha:0,y:26});
+ScrollTrigger.batch(R,{start:'top 97%',once:true,onEnter:b=>gsap.to(b,{autoAlpha:1,y:0,duration:.95,ease:'power3.out',stagger:.08,overwrite:true})});
+/* bars draw in */
+$('.pbox, .mins, .rank').forEach(box=>{const bars=$('.lr i, .mr i, .bar i, .scale u',box),dots=$('.scale i',box);if(!bars.length&&!dots.length)return;
+ gsap.set(bars,{scaleX:0,transformOrigin:'left center'});const tl=gsap.timeline({paused:true});
+ tl.to(bars,{scaleX:1,duration:1.15,ease:'power3.out',stagger:.09});
+ dots.forEach(d=>{const to=d.style.left;tl.fromTo(d,{left:'0%',autoAlpha:0},{left:to,autoAlpha:1,duration:1.2,ease:'power3.out'},0)});
+ ScrollTrigger.create({trigger:box,start:'top 97%',once:true,onEnter:()=>tl.play()})});
+/* counters */
+const count=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())&&!/\d/.test(t.textContent));if(!t)return;
+ const m=t.textContent.match(/^(\D*?)(\d[\d,]*)(.*)$/s);if(!m)return;const end=+m[2].replace(/,/g,''),comma=m[2].includes(','),o={v:0};
+ const put=()=>{const v=Math.round(o.v);t.textContent=m[1]+(comma?v.toLocaleString('en'):v)+m[3]};put();
+ ScrollTrigger.create({trigger:el,start:'top 97%',once:true,onEnter:()=>gsap.to(o,{v:end,duration:1.3,ease:'power2.out',onUpdate:put})})};
+$('.kn b, .fit, .lr b, .mr b, .rank td.n:last-child, .vals dd, .vc dd').filter(notCard).forEach(count);
+/* pizza charts fade in as one piece (cheap to draw, so scrolling stays smooth) */
+$('.stats svg, .vc svg').filter(notCard).forEach(svg=>{const vb=svg.viewBox.baseVal,o=`${vb.x+vb.width/2} ${vb.y+vb.height/2}`,ps=$('path',svg).filter((p,i)=>i%2),tx=$('text',svg);
+ gsap.set(svg,{autoAlpha:0,y:14});
+ ScrollTrigger.create({trigger:svg,start:'top 97%',once:true,onEnter:()=>gsap.to(svg,{autoAlpha:1,y:0,duration:.7,ease:'power2.out',clearProps:'transform'})})});
+/* photos: a simple fade in */
+$('.wph, .plph').forEach(w=>{const ph=w.querySelector('.ph');if(!ph)return;
+ gsap.fromTo(w,{autoAlpha:0},{autoAlpha:1,duration:.8,ease:'power2.out',scrollTrigger:{trigger:w,start:'top 97%',once:true}})});
+/* the verdict stamp */
+$('.sign').forEach(s=>gsap.fromTo(s,{autoAlpha:0,scale:1.15,rotate:-3},{autoAlpha:1,scale:1,rotate:0,duration:.8,ease:'back.out(2)',scrollTrigger:{trigger:s,start:'top 97%',once:true}}));
+document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script>
+
+<script>if(window.ScrollTrigger){const rf=()=>ScrollTrigger.refresh();document.fonts&&document.fonts.ready.then(rf);addEventListener("load",rf)}</script>
+<script src="../../lib/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Out of Play · Taktikos</title><meta name="description" content="Scouting reports built on public data: a real problem at a real club, four players who could solve it, and a verdict.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b3a47;color:#f1e8d7;font:16px/1.7 Manrope,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.nav{display:flex;justify-content:space-between;align-items:baseline;padding:14px max(4vw,18px);border-bottom:1px solid rgba(241,232,215,.15);font:13px/1.6 Manrope,sans-serif}
+.nav a{color:inherit;text-decoration:none}.nav b{font:400 26px/1 'DM Serif Display',serif}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(30px,6vw,60px) max(4vw,18px) clamp(50px,8vw,90px)}
+.pitch{width:min(560px,100%);height:auto;display:block;overflow:visible}
+.lb{font:italic 400 clamp(20px,2.6vw,26px)/1.2 'DM Serif Display',serif;opacity:.85;margin:clamp(22px,4vw,34px) 0 6px}
+h1{font:400 clamp(46px,8vw,76px)/1.02 'DM Serif Display',serif;margin:0 0 14px}h1 i{color:#e9d9b4}
+p{font:italic 400 clamp(18px,2.2vw,22px)/1.5 Newsreader,serif;margin:0;text-wrap:balance}
+.bt{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.bt a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#e9d9b4;color:#0b3a47;font:700 13.5px/1 Manrope,sans-serif;text-decoration:none}
+.bt a.ol{background:transparent;border:1px solid rgba(241,232,215,.5);color:#f1e8d7}
+.bt a:focus-visible,.nav a:focus-visible{outline:3px solid #e9d9b4;outline-offset:3px}
+.ball{animation:roll 2.2s cubic-bezier(.18,.7,.25,1) .2s both}
+.ball .spin{animation:spin 2.2s cubic-bezier(.18,.7,.25,1) .2s both;transform-box:fill-box;transform-origin:center}
+@keyframes roll{from{transform:translate(-420px,-120px)}to{transform:none}}
+@keyframes spin{from{transform:rotate(-720deg)}to{transform:none}}
+.tl{stroke-dasharray:6 7}
+@media (prefers-reduced-motion:reduce){.ball,.ball .spin{animation:none}}
+.nav{align-items:center!important;padding:18px var(--gut,30px)!important;font:600 13px/1.6 Manrope,sans-serif!important}.nav .hm{padding:10px 12px;border-radius:99px;text-decoration:none}.nav .hm:hover{background:rgba(241,232,215,.08)}</style></head><body>
+<div class="nav"><a class="h" href="./"><b style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7.2l4.3 3.1-1.6 5h-5.4l-1.6-5z" fill="currentColor"/><path d="M12 7.2V1.6M16.3 10.3l5.3-1.7M14.7 15.3l3.3 4.5M9.3 15.3L6 19.8M7.7 10.3L2.4 8.6" stroke="currentColor" stroke-width="1.2"/></svg>Taktikos</b></a><a class="h hm" href="./">Home</a></div>
+<main>
+<svg class="pitch" viewBox="0 0 560 300" aria-hidden="true">
+ <g fill="none" stroke="rgba(241,232,215,.45)" stroke-width="2"><rect x="10" y="10" width="520" height="240" rx="3"/><line x1="270" y1="10" x2="270" y2="250"/><circle cx="270" cy="130" r="34"/><rect x="10" y="66" width="80" height="128"/><rect x="450" y="66" width="80" height="128"/><rect x="10" y="102" width="28" height="56"/><rect x="502" y="102" width="28" height="56"/></g>
+ <line class="tl" x1="10" y1="250" x2="530" y2="250" stroke="#e9d9b4" stroke-width="2.5"/>
+ <text x="512" y="244" text-anchor="end" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="#e9d9b4" letter-spacing="1.5">TOUCHLINE</text>
+ <g class="ball"><ellipse cx="412" cy="285" rx="16" ry="4" fill="rgba(0,0,0,.25)"/><g class="spin"><circle cx="410" cy="268" r="15" fill="#f1e8d7"/><path d="M410 259l7 5-3 8h-8l-3-8z" fill="#0b3a47"/><path d="M410 259v-6M417 264l6-3M414 272l4 6M406 272l-4 6M403 264l-6-3" stroke="#0b3a47" stroke-width="1.6"/></g></g>
+</svg>
+<div class="lb">Error 404</div><h1>Out of <i>Play</i></h1><p>We couldn't find that page. Take the throw-in.</p>
+<div class="bt"><a class="h" href="./">Back to Home</a><a class="ol" data-p="reports/arsenal-winger/" href="./">Latest report</a></div>
+</main>
+<script>
+// works on a project site (user.github.io/repo/) and on a custom domain
+(()=>{const seg=location.pathname.split('/').filter(Boolean);const base=location.hostname.endsWith('github.io')&&seg.length?'/'+seg[0]+'/':'/';
+document.querySelectorAll('a.h').forEach(a=>a.href=base);document.querySelectorAll('a[data-p]').forEach(a=>a.href=base+a.dataset.p)})();
+</script>
+</body></html>

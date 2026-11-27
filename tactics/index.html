@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tactics Board · Taktikos</title><meta name="description" content="Scouting reports built on public data: a real problem at a real club, four players who could solve it, and a verdict.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/pages.css"><link rel="stylesheet" href="../lib/site.css"><script src="../lib/players.js"></script>
+<style>
+.th{background:var(--T);color:var(--c);padding:clamp(28px,4vw,48px) 0 clamp(24px,3vw,34px)}
+.th h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:8px}
+.th .sf{font-size:clamp(16px,1.7vw,19px)}
+.tb{max-width:1380px;margin:0 auto;padding:clamp(18px,2.4vw,28px) var(--gut) 10px;display:grid;grid-template-columns:200px minmax(0,1fr) 290px;grid-template-areas:"ctl pitch sel";gap:clamp(14px,1.8vw,22px);align-items:start}
+.ctl{grid-area:ctl}.pw{grid-area:pitch}.sel{grid-area:sel}
+.box{background:var(--t);border-radius:16px;padding:16px}
+.box+.box{margin-top:12px}
+.ctl .kk{margin-bottom:10px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--r);background:var(--c);color:var(--k);font:700 13px/1 Manrope,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--T)}
+.chip[aria-pressed=true]{background:var(--T);border-color:var(--T);color:var(--c)}
+.chip small{font:600 11px/1 Manrope,sans-serif;opacity:.6}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tl .chip{justify-content:center}
+.tl .chip.dg{color:var(--red);border-color:rgba(154,59,46,.4)}
+.tl .chip.dg:hover{background:var(--red);color:var(--c)}
+.hint{font:600 12px/1.5 Manrope,sans-serif;opacity:.7;margin:10px 0 0;text-wrap:pretty}
+.pw{position:relative;background:var(--Td);border-radius:18px;padding:10px;box-shadow:0 20px 40px rgba(0,0,0,.28)}
+#pitch{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#pitch.drawing{cursor:crosshair}
+.tk{cursor:grab}.tk:active{cursor:grabbing}
+.tk circle.b{fill:#f1e8d7;stroke:var(--T);stroke-width:3;transition:fill .2s}
+.tk.on circle.b{fill:#e9d9b4}
+.tk circle.ring{fill:none;stroke:#e9d9b4;stroke-width:3;opacity:0}
+.tk.on circle.ring{opacity:1}
+.tk text.l{font:800 13px Manrope,sans-serif;fill:var(--T);pointer-events:none}
+.tk text.r{font:700 11px Manrope,sans-serif;fill:#f1e8d7;pointer-events:none;paint-order:stroke;stroke:var(--Td);stroke-width:4px;stroke-linejoin:round}
+.run{fill:none;stroke:#e9d9b4;stroke-width:4;stroke-dasharray:12 10;stroke-linecap:round}
+.zone{fill:rgba(233,217,180,.12);stroke:#e9d9b4;stroke-width:2.5;stroke-dasharray:8 8}
+.sel h2{font-size:clamp(26px,2.4vw,32px);margin:2px 0 4px}
+.sel .pos{font:600 12.5px/1.4 Manrope,sans-serif;opacity:.7;margin:0 0 14px}
+.roles{display:flex;flex-direction:column;gap:6px}
+.roles .chip{justify-content:flex-start}
+.roles .chip::before{content:'';width:12px;height:12px;border-radius:50%;border:2px solid currentColor;opacity:.5;flex:none}
+.roles .chip[aria-pressed=true]::before{background:var(--g);border-color:var(--g);opacity:1}
+.rd{font:italic 400 15.5px/1.5 Newsreader,serif;margin:12px 0 0;text-wrap:pretty}
+.ins{display:flex;flex-wrap:wrap;gap:6px}
+.ins .chip{min-height:34px;font-size:12px;padding:0 12px}
+.ins .chip[aria-pressed=true]::before{content:'✓ '}
+.sel .btn{width:100%;margin-top:14px}
+.sel .note{font:600 11.5px/1.5 Manrope,sans-serif;opacity:.65;margin:8px 0 0;text-align:center}
+.empty{font:italic 400 17px/1.5 Newsreader,serif;opacity:.75}
+.below{max-width:1380px;margin:0 auto;padding:clamp(28px,4vw,48px) var(--gut) clamp(40px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.below p{font-size:17px;margin:0 0 16px;max-width:52ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{font:600 12.5px/1.4 Manrope,sans-serif;opacity:.8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:1180px){
+ .tb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pitch pitch" "ctl sel"}
+ .chips{flex-direction:row;flex-wrap:wrap}.chips .chip small{display:none}
+ .tl{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:720px){
+ .tb{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctl" "pitch" "sel"}
+ .ctl{display:grid;grid-template-columns:1fr;gap:10px}.box+.box{margin-top:0}
+ .ctl .box{padding:12px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}
+ .chips .chip{flex:none}
+ .pw{padding:6px;border-radius:14px}
+ .below{grid-template-columns:1fr}
+ .hint{display:none}
+}
+
+/* board colour: Midnight */
+body.pp{--T:#1b2747;--Td:#121b33;--P:#121b33}
+.th,.pw,.chip,.tk circle.b,.tk text.l{transition:background-color .4s,fill .4s,stroke .4s,color .4s,border-color .4s}
+
+/* playground modes */
+.md{max-width:1380px;margin:0 auto;padding:clamp(18px,2.4vw,28px) var(--gut) 0}
+.mdt{display:flex;gap:6px;background:var(--t);border-radius:999px;padding:5px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.mdt button{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;border:0;background:none;color:var(--k);font:700 13.5px/1 Manrope,sans-serif;cursor:pointer;white-space:nowrap}
+.mdt button svg{width:17px;height:17px;flex:none}
+.mdt button[aria-selected=true]{background:var(--T);color:var(--c)}
+.asst{margin-top:14px;background:var(--q,#f7f0e4);border:1px solid var(--r);border-radius:18px;padding:clamp(18px,2.2vw,26px)}
+.asst[hidden]{display:none}
+.aq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.aq .kk{margin-bottom:10px}
+.aq .chips{flex-direction:row;flex-wrap:wrap}
+.aq .chip{min-height:36px;font-size:12.5px}
+.aq .chip[aria-pressed=true]{background:var(--T);border-color:var(--T);color:var(--c)}
+.ply{display:flex;gap:6px;flex-wrap:wrap}
+.ply input,.ply select{min-height:38px;border-radius:999px;border:1px solid var(--r);background:var(--c);color:var(--k);font:600 13px/1 Manrope,sans-serif;padding:0 14px}
+.ply input{flex:1;min-width:120px}
+.ply button{min-height:38px}
+.pls{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pls span{display:inline-flex;align-items:center;gap:6px;background:var(--T);color:var(--c);border-radius:999px;padding:6px 6px 6px 12px;font:700 12px/1 Manrope,sans-serif}
+.pls span small{opacity:.7;font-weight:600}
+.pls button{width:22px;height:22px;border-radius:50%;border:0;background:rgba(241,232,215,.2);color:var(--c);cursor:pointer;font:700 13px/1 Manrope,sans-serif}
+.ago{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--r)}
+.ago .btn{background:var(--T);border-color:var(--T)}
+.ago small{font:600 12px/1.5 Manrope,sans-serif;opacity:.65;max-width:60ch}
+.ares{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);animation:fade .45s ease both}
+.ares[hidden]{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ares h3{font-size:clamp(24px,2.4vw,30px);margin:0 0 10px}
+.ares ul{margin:0;padding:0;list-style:none}
+.ares .why li{padding:8px 0 8px 22px;position:relative;border-bottom:1px solid var(--r);font-size:16px;line-height:1.5}
+.ares .why li::before{content:'';position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--T)}
+.ares .kr li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--r);font:600 13.5px/1.35 Manrope,sans-serif}
+.ares .kr li b{font:400 16px/1.3 'DM Serif Display',serif}
+.ares .lk{font:600 13px/1 Manrope,sans-serif;background:none;border:0;color:var(--T);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:12px 0 0}
+.fpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.fs2{background:var(--c);border:1px solid var(--r);border-radius:14px;padding:14px}
+.fs2 h4{font:400 18px/1.2 'DM Serif Display',serif;margin:0}
+.fs2 .rl{font:600 12px/1.4 Manrope,sans-serif;opacity:.7;margin:2px 0 10px}
+.fs2 ol{list-style:none;margin:0;padding:0}
+.fs2 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--r)}
+.fs2 li b{font:400 16px/1.2 'DM Serif Display',serif}
+.fs2 li small{grid-column:1;font:600 11.5px/1.35 Manrope,sans-serif;opacity:.7}
+.fs2 li .ft{grid-row:1/3;grid-column:2;text-align:right;font:400 22px/1 'DM Serif Display',serif;color:var(--T)}
+.fs2 li .ft small{display:block;font:700 9.5px/1 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-top:3px}
+.fs2 li button{grid-column:1/-1;justify-self:start;font:700 11.5px/1 Manrope,sans-serif;border:1px solid var(--r);background:none;border-radius:999px;padding:7px 11px;cursor:pointer;color:var(--k)}
+.fs2 li button[aria-pressed=true]{background:var(--T);border-color:var(--T);color:var(--c)}
+.fs2 .rl a{color:var(--T);font-weight:700}
+.fnote{font:600 12.5px/1.5 Manrope,sans-serif;opacity:.7;margin:12px 0 0}
+.flt{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.flt label{display:flex;align-items:center;gap:8px;font:700 12px/1 Manrope,sans-serif}
+.flt select{min-height:36px;border-radius:999px;border:1px solid var(--r);background:var(--c);color:var(--k);font:600 13px/1 Manrope,sans-serif;padding:0 12px}
+.tk text.nm{font:800 12px Manrope,sans-serif;fill:#e9d9b4;cursor:text;letter-spacing:.02em;paint-order:stroke;stroke:var(--Td);stroke-width:4px;stroke-linejoin:round}
+@media (max-width:980px){.aq{grid-template-columns:1fr 1fr}.aq>:last-child{grid-column:1/-1}.ares{grid-template-columns:1fr}}
+@media (max-width:620px){.aq{grid-template-columns:1fr}.mdt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;border-radius:18px}.mdt button{justify-content:center;text-align:center;white-space:normal;line-height:1.2;padding:8px 6px;font-size:12px;border-radius:14px}.mdt button svg{display:none}}
+
+/* 1 Floodlit: the whole page goes dark */
+body.tl1{background:var(--Td);color:var(--c)}
+body.tl1 main{--t:rgba(241,232,215,.06);--r:rgba(241,232,215,.16);--q:rgba(241,232,215,.04);--k:#f1e8d7;background:radial-gradient(1200px 520px at 50% 220px,rgba(233,217,180,.09),transparent 70%),var(--Td)}
+body.tl1 .th{background:transparent}
+body.tl1 .tb{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"ctl ctl" "pitch sel"}
+body.tl1 .ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:stretch}
+body.tl1 .ctl .box+.box{margin-top:0}
+body.tl1 .ctl .chips{flex-direction:row;flex-wrap:wrap}.tl1 .ctl .chips .chip small{display:none}
+body.tl1 .tl{grid-template-columns:repeat(4,auto)}
+body.tl1 .box{border:1px solid var(--r)}
+body.tl1 .pw{background:#0c1328;box-shadow:0 0 0 1px rgba(233,217,180,.18),0 30px 80px rgba(0,0,0,.5),0 0 120px rgba(233,217,180,.08)}
+body.tl1 .chip,body.tl1 .ply input,body.tl1 .ply select,body.tl1 .flt select{background:rgba(241,232,215,.05);color:var(--c)}
+body.tl1 .chip:hover{border-color:var(--g)}
+body.tl1 .chip[aria-pressed=true],body.tl1 .aq .chip[aria-pressed=true],body.tl1 .fs2 li button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--T)}
+body.tl1 .mdt button[aria-selected=true]{background:var(--g);color:var(--T)}
+body.tl1 .mdt button{color:var(--c)}
+body.tl1 .btn,body.tl1 .ago .btn{background:var(--g);border-color:var(--g);color:var(--T)}
+body.tl1 .btn.ol{background:transparent;color:var(--c);border-color:rgba(241,232,215,.4)}
+body.tl1 .fs2{background:rgba(241,232,215,.04)}
+body.tl1 .fs2 li .ft,body.tl1 .fs2 .rl a,body.tl1 .ares .lk{color:var(--g)}
+body.tl1 .ares .why li::before{background:var(--g)}
+body.tl1 .ply select option,body.tl1 .flt select option{color:#1c1a17}
+body.tl1 .below{border-top:1px solid var(--r);margin-top:clamp(36px,5vw,64px)}
+@media (max-width:720px){body.tl1 .ctl{grid-template-columns:1fr}body.tl1 .tb{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctl" "pitch" "sel"}body.tl1 .tl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.nmf{display:block;margin:0 0 16px}.nmf .kk{display:block;margin-bottom:8px}
+.nmf input{width:100%;min-height:40px;border-radius:999px;border:1px solid var(--r);background:rgba(241,232,215,.05);color:var(--c);font:600 14px/1 Manrope,sans-serif;padding:0 16px}
+.nmf input::placeholder,.nme::placeholder{color:rgba(241,232,215,.45)}
+.nmf input:focus,.nme:focus{outline:2px solid var(--g);outline-offset:2px}
+.nme{position:absolute;z-index:4;transform:translate(-50%,-100%);width:150px;min-height:36px;border-radius:999px;border:1px solid var(--g);background:#0c1328;color:#f1e8d7;font:700 14px/1 Manrope,sans-serif;text-align:center;padding:0 12px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+</style></head><body class="pp tl1">
+<div class="nav"><b>Taktikos</b><span>Reports</span></div>
+<main>
+<section class="th"><div class="wrap"><div class="lb">Tactics Board</div><h1>Build the Shape, <i>Find the Gap</i></h1><p class="sf">Play with it freely, ask the board to suggest a tactic, or find the players who fit your system.</p></div></section>
+<section class="md" aria-label="Board mode">
+ <div class="mdt" role="tablist" aria-label="Board mode"><button role="tab" id="m-free" aria-selected="true" data-m="free"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="1.5"/><path d="M10 4v12"/><circle cx="10" cy="10" r="2.4"/></svg>Free Play</button><button role="tab" id="m-sug" aria-selected="false" data-m="sug" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 2.5l1.6 4.2 4.4.3-3.4 2.8 1.1 4.3L10 11.7l-3.7 2.4 1.1-4.3L4 7l4.4-.3z"/></svg>Suggest a Tactic</button><button role="tab" id="m-fit" aria-selected="false" data-m="fit" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="M12.3 12.3L17 17"/></svg>Players for My System</button></div>
+ <div class="asst" id="a-sug" role="tabpanel" aria-labelledby="m-sug" hidden>
+  <div class="aq">
+   <div><div class="kk">How do you want to play?</div><div class="chips" data-q="style"><button class="chip" data-v="ball" aria-pressed="true">Keep the ball</button><button class="chip" data-v="break" aria-pressed="false">Hit on the break</button><button class="chip" data-v="press" aria-pressed="false">Press high</button><button class="chip" data-v="direct" aria-pressed="false">Go direct</button></div>
+    <div class="kk" style="margin-top:16px">Where do you defend?</div><div class="chips" data-q="line"><button class="chip" data-v="deep" aria-pressed="false">Deep</button><button class="chip" data-v="mid" aria-pressed="true">Middle</button><button class="chip" data-v="high" aria-pressed="false">High</button></div></div>
+   <div><div class="kk">What are your best players?</div><div class="chips" data-q="str" data-multi="1"><button class="chip" data-v="wingers" aria-pressed="false">Quick wingers</button><button class="chip" data-v="big9" aria-pressed="false">A big striker</button><button class="chip" data-v="ten" aria-pressed="false">A creative 10</button><button class="chip" data-v="pair" aria-pressed="false">Two strikers</button><button class="chip" data-v="fbs" aria-pressed="false">Attacking full-backs</button><button class="chip" data-v="bpd" aria-pressed="false">Ball-playing defenders</button><button class="chip" data-v="runners" aria-pressed="false">Runners in midfield</button></div></div>
+   <div><div class="kk">Add your players <span style="opacity:.6;letter-spacing:0;text-transform:none">· optional</span></div>
+    <form class="ply" id="plf"><input id="pln" maxlength="18" placeholder="Name" aria-label="Player name" autocomplete="off"><select id="plp" aria-label="Position"><option value="GK">Keeper</option><option value="DEF">Defender</option><option value="FB">Full-back</option><option value="MID" selected>Midfielder</option><option value="AM">Number 10</option><option value="W">Winger</option><option value="ST">Striker</option></select><button class="chip" type="submit">Add</button></form>
+    <div class="pls" id="pls"></div><p class="hint" style="display:block">Their names go on the board in the best spot for their position.</p></div>
+  </div>
+  <div class="ago"><button class="btn" id="sgo">Suggest a Tactic</button><small>The suggestion follows Taktikos's own rules on shapes and roles. It sets up the board, and you can change anything after.</small></div>
+  <div class="ares" id="sres" hidden></div>
+ </div>
+ <div class="asst" id="a-fit" role="tabpanel" aria-labelledby="m-fit" hidden>
+  <div class="flt"><span class="kk" style="margin:0">Players who fit your attacking roles</span><label>Oldest age <select id="fage"><option value="21">21</option><option value="24">24</option><option value="27" selected>27</option><option value="99">Any</option></select></label><label>Highest value <select id="fmv"><option value="10">€10m</option><option value="25">€25m</option><option value="50" selected>€50m</option><option value="999">Any</option></select></label></div>
+  <div class="fpl" id="fpl"></div>
+  <p class="fnote">Change a role on the board and this list follows it. Sample players. Our templates cover attacking roles for now.</p>
+ </div>
+</section>
+<section class="tb" aria-label="Tactics board">
+ <div class="ctl">
+  <div class="box"><div class="kk">Shape</div><div class="chips" id="shapes"></div></div>
+  <div class="box"><div class="kk">Tools</div><div class="tl" id="tools">
+   <button class="chip" data-t="move" aria-pressed="true">Move</button><button class="chip" data-t="run" aria-pressed="false">Run</button><button class="chip" data-t="zone" aria-pressed="false">Zone</button><button class="chip dg" data-t="clear">Clear</button></div>
+   <p class="hint" id="hint">Drag a player to move him. Tap him to set his role, or double-tap to name him.</p></div>
+ </div>
+ <div class="pw"><svg id="pitch" role="application" aria-label="Pitch. Drag players to move them."></svg><p class="sr" aria-live="polite" id="live"></p></div>
+ <aside class="sel box" id="sel" aria-live="polite"></aside>
+</section>
+<section class="below">
+ <div><h3>Share Your Shape</h3><p>Copy a link that opens the board exactly as you left it, or save it as an image for a story.</p><div class="acts"><button class="btn" id="copy">Copy link</button><button class="btn ol" id="save">Save image</button><span class="msg" id="msg" aria-live="polite"></span></div></div>
+ <div><h3>From Shape to Signing</h3><p>Every attacking role on the board is one of our sixteen templates, so a gap in your shape becomes a search in one tap.</p><a class="btn ol" href="../build/">Open Build Your Own</a></div>
+</section>
+</main>
+<div class="foot"><span>Your board is saved in this browser and in the link you copy.</span><span>Taktikos</span></div>
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FORM={
+ '4-3-3':[['GK',5,50],['LB',24,12],['CB',19,37],['CB',19,63],['RB',24,88],['DM',38,50],['CM',48,30],['CM',48,70],['LW',72,14],['ST',79,50],['RW',72,86]],
+ '4-2-3-1':[['GK',5,50],['LB',24,12],['CB',19,37],['CB',19,63],['RB',24,88],['DM',37,38],['DM',37,62],['LW',64,15],['AM',60,50],['RW',64,85],['ST',79,50]],
+ '3-4-3':[['GK',5,50],['CB',19,26],['CB',17,50],['CB',19,74],['LWB',45,9],['CM',41,38],['CM',41,62],['RWB',45,91],['LW',70,20],['ST',79,50],['RW',70,80]],
+ '4-4-2':[['GK',5,50],['LB',24,12],['CB',19,37],['CB',19,63],['RB',24,88],['LM',48,13],['CM',43,38],['CM',43,62],['RM',48,87],['ST',75,40],['ST',75,60]],
+ '3-5-2':[['GK',5,50],['CB',19,26],['CB',17,50],['CB',19,74],['LWB',48,8],['DM',36,50],['CM',48,32],['CM',48,68],['RWB',48,92],['ST',75,40],['ST',75,60]]};
+const NAME={GK:'Goalkeeper',LB:'Left Back',RB:'Right Back',CB:'Centre-Back',LWB:'Left Wing-Back',RWB:'Right Wing-Back',DM:'Defensive Midfield',CM:'Central Midfield',AM:'Attacking Midfield',LW:'Left Wing',RW:'Right Wing',LM:'Left Midfield',RM:'Right Midfield',ST:'Striker'};
+const GRP={GK:'gk',LB:'fb',RB:'fb',LWB:'wb',RWB:'wb',CB:'cb',DM:'dm',CM:'cm',AM:'am',LW:'w',RW:'w',LM:'w',RM:'w',ST:'st'};
+const ROLES={
+ gk:[['Goalkeeper','Stays on his line and keeps it simple.'],['Sweeper Keeper','Starts high and clears up behind the defence.'],['Ball-Playing Keeper','Builds the attack from the back with short passes.']],
+ fb:[['Full-Back','Defends first and supports the winger when it is safe.'],['Overlapping Full-Back','Runs round the outside to give width.'],['Inverted Full-Back','Steps into midfield when his team has the ball.']],
+ wb:[['Wing-Back','Owns the whole flank, from his own box to theirs.'],['Complete Wing-Back','Attacks like a winger and crosses early.'],['Inverted Wing-Back','Drifts inside to add a body in midfield.']],
+ cb:[['Centre-Back','Wins his duels and keeps the line.'],['Ball-Playing Centre-Back','Breaks lines with passes into midfield.'],['Stopper','Steps out to meet the forward before he turns.']],
+ dm:[['Anchor','Holds the space in front of the defence.'],['Deep-Lying Playmaker','Sets the tempo from deep.'],['Ball-Winner','Hunts the ball and breaks up attacks.']],
+ cm:[['Box-to-Box','Covers ground at both ends.'],['Mezzala','Drifts into the half-space to create.'],['Playmaker','Keeps the ball moving and finds the killer pass.']],
+ am:[['Creative 10','Finds the final pass between the lines.'],['Pressing Ten','Leads the press from the middle.'],['Shadow Striker','Arrives late in the box to score.'],['Second Striker','Plays off the forward and links the attack.']],
+ w:[['Inverted Winger','Starts wide and cuts inside onto his stronger foot.'],['Wide Forward','Attacks the box from the flank to score.'],['Touchline Winger','Stays wide, beats his man and crosses.'],['Raumdeuter','Finds space no one is marking and finishes.'],['Pressing Winger','Presses the full-back and wins it high.']],
+ st:[['Poacher','Lives in the box and finishes chances.'],['Target Man','Wins it in the air and holds it up.'],['Pressing Forward','Leads the press from the front.'],['False Nine','Drops deep to pull defenders out.'],['Complete Forward','Does a bit of everything up top.'],['Deep-Lying Forward','Drops in to link play.']]};
+const ATT=new Set(['am','w','st']);
+const INS={gk:['Play out short','Sweep behind','Distribute fast'],fb:['Overlap','Underlap','Stay back','Press high'],wb:['Overlap','Underlap','Stay back','Press high'],cb:['Step into midfield','Stay deep','Play long'],dm:['Hold position','Switch play','Press high'],cm:['Get into the box','Hold position','Press high','Switch play'],am:['Roam','Press high','Shoot on sight'],w:['Cut inside','Stay wide','Press high','Run in behind'],st:['Run in behind','Drop deep','Press high','Hold up the ball']};
+const DEF={gk:0,fb:0,wb:0,cb:0,dm:0,cm:0,am:0,w:0,st:2};
+const KEY='taktikos_board_v1';
+const fresh=f=>({f,p:FORM[f].map(r=>[r[1],r[2]]),r:FORM[f].map(r=>DEF[GRP[r[0]]]),i:FORM[f].map(()=>0),a:[],z:[]});
+let S=null,sel=8,tool='move';
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const ok=o=>o&&FORM[o.f]&&Array.isArray(o.p)&&o.p.length===11&&Array.isArray(o.r)&&Array.isArray(o.a)&&Array.isArray(o.z);
+try{const m=location.hash.match(/s=([\w-]+)/);if(m){const o=dec(m[1]);if(ok(o))S=o}}catch(e){}
+if(!S){try{const o=JSON.parse(localStorage.getItem(KEY));if(ok(o))S=o}catch(e){}}
+if(!S)S=fresh('4-3-3');
+if(!Array.isArray(S.i))S.i=S.p.map(()=>0);
+if(!Array.isArray(S.nm)||S.nm.length!==11)S.nm=S.p.map(()=>'');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lab=i=>FORM[S.f][i][0],grp=i=>GRP[lab(i)];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* geometry: x along the pitch 0-100 (attacking right), y across 0-100 (team's left at 0) */
+const svg=document.getElementById('pitch'),NS='http://www.w3.org/2000/svg';let vert=false;
+const L=105,Wd=68,pad=3,sc=10;
+const P=(mx,my)=>vert?[(pad+my)*sc,(pad+L-mx)*sc]:[(pad+mx)*sc,(pad+my)*sc];
+const toM=(x,y)=>[x*L/100,y*Wd/100];
+const xy=(x,y)=>P(...toM(x,y));
+const fromSvg=(sx,sy)=>{let mx,my;if(vert){my=sx/sc-pad;mx=L-(sy/sc-pad)}else{mx=sx/sc-pad;my=sy/sc-pad}return [Math.max(0,Math.min(100,mx/L*100)),Math.max(0,Math.min(100,my/Wd*100))]};
+const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return fromSvg(q.x,q.y)};
+const f1=v=>v.toFixed(1);
+const rect=(x0,y0,x1,y1,extra='')=>{const a=P(x0,y0),b=P(x1,y1);return `<rect x="${f1(Math.min(a[0],b[0]))}" y="${f1(Math.min(a[1],b[1]))}" width="${f1(Math.abs(a[0]-b[0]))}" height="${f1(Math.abs(a[1]-b[1]))}" ${extra}/>`};
+const line=(x0,y0,x1,y1)=>{const a=P(x0,y0),b=P(x1,y1);return `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"/>`};
+const circ=(x,y,r,extra='')=>{const a=P(x,y);return `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${r*sc}" ${extra}/>`};
+const arc=(cx,dir)=>{let d='';for(let k=0;k<=20;k++){const t=-0.9273+k/20*1.8546,mx=cx+dir*9.15*Math.cos(t),my=34+9.15*Math.sin(t);const a=P(mx,my);d+=(k?'L':'M')+f1(a[0])+' '+f1(a[1])}return `<path d="${d}"/>`};
+function markings(){let s='';const W=vert?(Wd+2*pad)*sc:(L+2*pad)*sc,H=vert?(L+2*pad)*sc:(Wd+2*pad)*sc;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ for(let k=0;k<12;k++)if(k%2)s+=rect(k*L/12,0,(k+1)*L/12,Wd,'fill="rgba(255,255,255,.035)" stroke="none"');
+ s+=`<g fill="none" stroke="rgba(241,232,215,.5)" stroke-width="2.5">`+rect(0,0,L,Wd)+line(L/2,0,L/2,Wd)+circ(L/2,34,9.15)
+  +rect(0,13.84,16.5,54.16)+rect(L,13.84,L-16.5,54.16)+rect(0,24.84,5.5,43.16)+rect(L,24.84,L-5.5,43.16)+arc(11,1)+arc(L-11,-1)
+  +rect(-1.6,30.34,0,37.66)+rect(L,30.34,L+1.6,37.66)+'</g>'
+  +circ(L/2,34,.3,'fill="rgba(241,232,215,.6)"')+circ(11,34,.3,'fill="rgba(241,232,215,.6)"')+circ(L-11,34,.3,'fill="rgba(241,232,215,.6)"');
+ return `<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e9d9b4"/></marker></defs><g id="mk">${s}</g><g id="zs"></g><g id="rs"></g><g id="ts"></g>`}
+const short=n=>n.replace('Ball-Playing ','BP ').replace('Deep-Lying ','DL ').replace('Centre-Back','CB');
+function drawZones(){document.getElementById('zs').innerHTML=S.z.map(z=>{const a=xy(z[0],z[1]),b=xy(z[2],z[3]);return `<ellipse class="zone" cx="${f1((a[0]+b[0])/2)}" cy="${f1((a[1]+b[1])/2)}" rx="${f1(Math.abs(a[0]-b[0])/2)}" ry="${f1(Math.abs(a[1]-b[1])/2)}"/>`}).join('')}
+function runStart(r){return r[0]>=0?S.p[r[0]]:[r[1],r[2]]}
+function drawRuns(){document.getElementById('rs').innerHTML=S.a.map(r=>{const s=runStart(r),a=xy(s[0],s[1]),b=xy(r[3],r[4]),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,off=r[0]>=0?26:0;
+ const sx=a[0]+ux*off,sy=a[1]+uy*off,ex=b[0]-ux*6,ey=b[1]-uy*6,mx=(sx+ex)/2-uy*len*.12,my=(sy+ey)/2+ux*len*.12;
+ return `<path class="run" d="M${f1(sx)} ${f1(sy)} Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}" marker-end="url(#ah)"/>`}).join('')}
+function drawTokens(){const g=document.getElementById('ts');g.innerHTML=S.p.map((p,i)=>{const [x,y]=xy(p[0],p[1]),rn=ROLES[grp(i)][S.r[i]][0];
+ const T=vert?{r:36,f:21,rr:0}:{r:27,f:15,rr:14};return `<g class="tk${i===sel?' on':''}" data-i="${i}" transform="translate(${f1(x)} ${f1(y)})" tabindex="0" role="button" aria-label="${NAME[lab(i)]}, ${rn}${S.nm[i]?', '+esc(S.nm[i]):''}"><circle class="ring" r="${T.r+8}"/><circle class="b" r="${T.r}"/><text class="l" text-anchor="middle" y="${T.f*.36}" style="font-size:${T.f}px">${lab(i)}</text>${T.rr?`<text class="r" text-anchor="middle" y="${T.r+T.rr+6}" style="font-size:${T.rr}px">${short(rn)}</text>`:''}${S.nm[i]?`<text class="nm" text-anchor="middle" y="${-(T.r+10)}" style="font-size:${vert?22:16}px">${esc(S.nm[i])}</text>`:''}</g>`}).join('')}
+function moveTokens(){document.querySelectorAll('.tk').forEach(t=>{const p=S.p[+t.dataset.i],[x,y]=xy(p[0],p[1]);t.setAttribute('transform',`translate(${f1(x)} ${f1(y)})`)});drawRuns()}
+function render(){svg.innerHTML=markings();drawZones();drawRuns();drawTokens();panel()}
+function panel(){const box=document.getElementById('sel');if(sel==null){box.innerHTML='<div class="kk">Selected</div><p class="empty">Tap a player to set his role. Double-tap to give him a name.</p>';return}
+ const g=grp(sel),R=ROLES[g],ri=S.r[sel],ins=INS[g],att=ATT.has(g),role=R[ri][0];
+ box.innerHTML=`<div class="kk">Selected</div><h2>${NAME[lab(sel)]}</h2><p class="pos">${lab(sel)} in a ${S.f}</p><label class="nmf"><span class="kk">Player Name</span><input id="nmi" maxlength="18" autocomplete="off" placeholder="Add a name" value="${esc(S.nm[sel]||'')}"></label><div class="kk">Role</div><div class="roles">${R.map((r,k)=>`<button class="chip" data-r="${k}" aria-pressed="${k===ri}">${r[0]}</button>`).join('')}</div><p class="rd">${R[ri][1]}</p>
+ <div class="kk" style="margin-top:16px">Instructions</div><div class="ins">${ins.map((t,k)=>`<button class="chip" data-n="${k}" aria-pressed="${!!(S.i[sel]>>k&1)}">${t}</button>`).join('')}</div>
+ ${att?`<a class="btn" href="../build/#role=${encodeURIComponent(role)}">Find This Player</a><p class="note">Opens Build Your Own with ${role} picked.</p>`:`<button class="btn" disabled>Find This Player</button><p class="note">Our role templates cover attacking players for now.</p>`}`;
+ const ni=box.querySelector('#nmi');ni.addEventListener('input',()=>{S.nm[sel]=ni.value.trim();save();drawTokens()});ni.addEventListener('change',()=>{if(typeof drawFit==='function')drawFit();live(S.nm[sel]?S.nm[sel]+' named at '+lab(sel):'Name taken off')});ni.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ni.blur()}});
+ box.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{S.r[sel]=+b.dataset.r;save();drawTokens();panel();refit()}));
+ box.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{S.i[sel]^=1<<+b.dataset.n;save();panel()}))}
+/* shapes */
+const sh=document.getElementById('shapes');sh.innerHTML=Object.keys(FORM).map(f=>`<button class="chip" data-f="${f}" aria-pressed="${f===S.f}">${f}</button>`).join('');
+function setShape(f){const from=S.p.map(p=>p.slice()),to=FORM[f].map(r=>[r[1],r[2]]),oldG=S.p.map((_,i)=>grp(i));
+ S.f=f;S.r=S.r.map((r,i)=>GRP[FORM[f][i][0]]===oldG[i]?r:DEF[GRP[FORM[f][i][0]]]);S.i=S.i.map((v,i)=>GRP[FORM[f][i][0]]===oldG[i]?v:0);S.nm=S.nm.map((v,i)=>GRP[FORM[f][i][0]]===oldG[i]?v:'');
+ sh.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+ drawTokens();panel();refit();
+ if(RM){S.p=to;moveTokens();save();return}
+ const t0=performance.now(),D=650;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);S.p=from.map((p,i)=>[p[0]+(to[i][0]-p[0])*e,p[1]+(to[i][1]-p[1])*e]);moveTokens();if(k<1)requestAnimationFrame(step);else{S.p=to;save()}};requestAnimationFrame(step);
+ live('Shape changed to '+f)}
+sh.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>setShape(b.dataset.f)));
+/* tools */
+const HINT={move:'Drag a player to move him. Tap him to set his role, or double-tap to name him.',run:'Drag from a player, or anywhere, to draw a run.',zone:'Drag across the pitch to mark a zone.'};
+document.querySelectorAll('#tools .chip').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;
+ if(t==='clear'){S.a=[];S.z=[];save();drawZones();drawRuns();live('Runs and zones cleared');return}
+ tool=t;document.querySelectorAll('#tools .chip[data-t]').forEach(c=>c.dataset.t!=='clear'&&c.setAttribute('aria-pressed',String(c.dataset.t===t)));
+ document.getElementById('hint').textContent=HINT[t];svg.classList.toggle('drawing',t!=='move')}));
+const live=t=>{document.getElementById('live').textContent=t};
+/* pointer */
+let drag=null;
+svg.addEventListener('touchstart',e=>{if(e.target.closest('.tk')||tool!=='move')e.preventDefault()},{passive:false});
+svg.addEventListener('pointerdown',e=>{const tk=e.target.closest('.tk'),p=pt(e);
+ if(tool==='move'){if(!tk){if(sel!=null){sel=null;drawTokens();panel()}return}const i=+tk.dataset.i;drag={k:'move',i,sx:p[0],sy:p[1],ox:S.p[i][0],oy:S.p[i][1],moved:false}}
+ else if(tool==='run'){const i=tk?+tk.dataset.i:-1;const s=i>=0?S.p[i]:p;S.a.push([i,s[0],s[1],p[0],p[1]]);drag={k:'run',n:S.a.length-1,sx:p[0],sy:p[1]}}
+ else{S.z.push([p[0],p[1],p[0],p[1]]);drag={k:'zone',n:S.z.length-1,sx:p[0],sy:p[1]}}
+ svg.setPointerCapture(e.pointerId);e.preventDefault()});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);
+ if(drag.k==='move'){const dx=p[0]-drag.sx,dy=p[1]-drag.sy;if(Math.hypot(dx,dy)>1.2)drag.moved=true;if(drag.moved){S.p[drag.i]=[Math.max(1,Math.min(99,drag.ox+dx)),Math.max(2,Math.min(98,drag.oy+dy))];moveTokens()}}
+ else if(drag.k==='run'){const r=S.a[drag.n];r[3]=p[0];r[4]=p[1];drawRuns()}
+ else{const z=S.z[drag.n];z[2]=p[0];z[3]=p[1];drawZones()}});
+let lastTap={i:-1,t:0};
+function nameAt(i){const pw=document.querySelector('.pw'),tk=svg.querySelector(`.tk[data-i="${i}"] circle.b`);if(!tk)return;const r=tk.getBoundingClientRect(),q=pw.getBoundingClientRect();
+ let ed=document.getElementById('nme');if(ed)ed.remove();ed=document.createElement('input');ed.id='nme';ed.className='nme';ed.maxLength=18;ed.autocomplete='off';ed.placeholder='Name';ed.setAttribute('aria-label','Name for '+NAME[lab(i)]);ed.value=S.nm[i]||'';
+ ed.style.left=(r.left-q.left+r.width/2)+'px';ed.style.top=(r.top-q.top-6)+'px';pw.appendChild(ed);ed.focus();ed.select();
+ let done=false;const fin=keep=>{if(done)return;done=true;if(keep){S.nm[i]=ed.value.trim();save();drawTokens();panel();if(typeof drawFit==='function')drawFit();live(S.nm[i]?S.nm[i]+' named at '+lab(i):'Name taken off')}ed.remove()};
+ ed.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){fin(false)}});ed.addEventListener('blur',()=>fin(true))}
+svg.addEventListener('dblclick',e=>{const tk=e.target.closest('.tk');if(tk&&tool==='move'&&!document.getElementById('nme'))nameAt(+tk.dataset.i)});
+const end=e=>{if(!drag)return;const d=drag;drag=null;
+ if(d.k==='move'){if(!d.moved){const now=performance.now(),dbl=lastTap.i===d.i&&now-lastTap.t<380;lastTap={i:d.i,t:dbl?0:now};sel=d.i;drawTokens();panel();if(dbl)nameAt(d.i);else live(NAME[lab(d.i)]+' selected')}else live(NAME[lab(d.i)]+' moved')}
+ else if(d.k==='run'){const r=S.a[d.n],s=runStart(r);if(Math.hypot(r[3]-s[0],r[4]-s[1])<4){S.a.pop();drawRuns()}else live('Run added')}
+ else{const z=S.z[d.n];if(Math.abs(z[2]-z[0])<3||Math.abs(z[3]-z[1])<3){S.z.pop();drawZones()}else live('Zone added')}
+ save()};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+svg.addEventListener('keydown',e=>{const tk=e.target.closest('.tk');if(!tk)return;const i=+tk.dataset.i,st=e.shiftKey?5:2;
+ const mv={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=i;drawTokens();panel();svg.querySelector(`.tk[data-i="${i}"]`).focus();return}
+ if(mv){e.preventDefault();let [dx,dy]=mv;if(vert)[dx,dy]=[-dy,dx];S.p[i]=[Math.max(1,Math.min(99,S.p[i][0]+dx*st)),Math.max(2,Math.min(98,S.p[i][1]+dy*st))];moveTokens();save()}});
+
+/* ---------- playground: suggest a tactic, find players for the system ---------- */
+const D=window.TKD||{T:[],PL:[]};
+function refit(){const a=document.getElementById('a-fit');if(a&&!a.hidden)drawFit()}
+const mt=[...document.querySelectorAll('.mdt [role=tab]')];
+const setMode=m=>{mt.forEach(b=>{const on=b.dataset.m===m;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});document.getElementById('a-sug').hidden=m!=='sug';document.getElementById('a-fit').hidden=m!=='fit';if(m==='fit')drawFit()};
+mt.forEach((b,i)=>{b.addEventListener('click',()=>setMode(b.dataset.m));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=mt[(i+(e.key==='ArrowRight'?1:mt.length-1))%mt.length];setMode(n.dataset.m);n.focus()}})});
+const Q={style:'ball',line:'mid',str:new Set()};let MY=[];
+document.querySelectorAll('#a-sug [data-q]').forEach(g=>{const q=g.dataset.q,multi=!!g.dataset.multi;g.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+ if(multi){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));on?Q.str.add(b.dataset.v):Q.str.delete(b.dataset.v)}
+ else{Q[q]=b.dataset.v;g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)))}}))});
+const POSN={GK:'Keeper',DEF:'Defender',FB:'Full-back',MID:'Midfielder',AM:'Number 10',W:'Winger',ST:'Striker'};
+const drawMy=()=>{const el=document.getElementById('pls');el.innerHTML=MY.map((p,k)=>`<span>${esc(p.n)} <small>${POSN[p.pos]}</small><button type="button" data-k="${k}" aria-label="Remove ${esc(p.n)}">×</button></span>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{MY.splice(+b.dataset.k,1);drawMy()}))};
+document.getElementById('plf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('pln'),n=i.value.trim();if(!n||MY.length>=11)return;MY.push({n,pos:document.getElementById('plp').value});i.value='';i.focus();drawMy()});
+const W8={style:{ball:{'4-3-3':3,'4-2-3-1':2,'3-4-3':1},break:{'4-4-2':2,'4-2-3-1':2,'3-5-2':1.5},press:{'4-3-3':2,'3-4-3':2,'4-2-3-1':1},direct:{'4-4-2':3,'3-5-2':2}},
+ line:{deep:{'4-4-2':1,'3-5-2':1},mid:{'4-2-3-1':.5},high:{'4-3-3':1,'3-4-3':1}},
+ str:{wingers:{'4-3-3':2,'3-4-3':2,'4-2-3-1':1},big9:{'4-4-2':1,'3-5-2':1,'4-2-3-1':1},ten:{'4-2-3-1':3},pair:{'4-4-2':3,'3-5-2':3},fbs:{'3-4-3':2,'3-5-2':2,'4-3-3':1},bpd:{'3-4-3':1,'3-5-2':1,'4-3-3':1},runners:{'3-5-2':2,'4-3-3':1}},
+ my:{W:{'4-3-3':1,'3-4-3':1,'4-2-3-1':.5},ST:{'4-4-2':.6,'3-5-2':.6},AM:{'4-2-3-1':1.2},DEF:{'3-4-3':.4,'3-5-2':.4},FB:{'4-3-3':.3,'4-2-3-1':.3,'4-4-2':.3}}};
+const RI=(g,n)=>Math.max(0,ROLES[g].findIndex(r=>r[0]===n));
+function pickRoles(f){const st=Q.style,ln=Q.line,s=Q.str;let cm=0,sc=0;const two=FORM[f].filter(x=>x[0]==='ST').length>1;
+ return FORM[f].map(r=>{const g=GRP[r[0]];
+  if(g==='gk')return RI(g,st==='ball'?'Ball-Playing Keeper':ln==='high'?'Sweeper Keeper':'Goalkeeper');
+  if(g==='fb')return RI(g,s.has('fbs')?'Overlapping Full-Back':st==='ball'?'Inverted Full-Back':'Full-Back');
+  if(g==='wb')return RI(g,s.has('fbs')||st==='ball'?'Complete Wing-Back':'Wing-Back');
+  if(g==='cb')return RI(g,s.has('bpd')||st==='ball'?'Ball-Playing Centre-Back':(st==='press'||ln==='high')?'Stopper':'Centre-Back');
+  if(g==='dm')return RI(g,st==='ball'?'Deep-Lying Playmaker':(st==='press'||st==='break')?'Ball-Winner':'Anchor');
+  if(g==='cm'){cm++;if(st==='ball')return RI(g,cm===1?'Playmaker':s.has('runners')?'Box-to-Box':'Mezzala');return RI(g,'Box-to-Box')}
+  if(g==='am')return RI(g,s.has('ten')||st==='ball'?'Creative 10':st==='press'?'Pressing Ten':'Shadow Striker');
+  if(g==='w')return RI(g,st==='press'?'Pressing Winger':st==='direct'?'Touchline Winger':st==='break'?'Wide Forward':'Inverted Winger');
+  if(g==='st'){sc++;if(two&&sc===2)return RI(g,s.has('big9')||st==='direct'?'Poacher':'Deep-Lying Forward');
+   return RI(g,s.has('big9')||st==='direct'?'Target Man':st==='press'?'Pressing Forward':st==='break'?'Poacher':two?'Complete Forward':'False Nine')}
+  return 0})}
+function pickIns(f){const st=Q.style,ln=Q.line,s=Q.str;return FORM[f].map(r=>{const g=GRP[r[0]],L=INS[g],w=[];
+ if(st==='press'&&g!=='gk'&&g!=='cb')w.push('Press high');
+ if(st==='ball'){w.push('Play out short','Switch play');if(g==='w')w.push('Cut inside');if(g==='cb'&&s.has('bpd'))w.push('Step into midfield')}
+ if(st==='break'){w.push('Distribute fast','Run in behind')}
+ if(st==='direct'){w.push('Play long','Hold up the ball');if(g==='w')w.push('Stay wide')}
+ if(ln==='high')w.push('Sweep behind');if(ln==='deep'){if(g==='cb')w.push('Stay deep');if(g==='dm')w.push('Hold position')}
+ if(s.has('fbs'))w.push('Overlap');if(s.has('runners')&&g==='cm')w.push('Get into the box');
+ let m=0;w.forEach(t=>{const k=L.indexOf(t);if(k>=0)m|=1<<k});return m})}
+function pickRuns(f,R){const a=[];FORM[f].forEach((r,i)=>{const g=GRP[r[0]],rn=ROLES[g][R[i]][0],x=r[1],y=r[2];
+ if(g==='w')a.push(/Touchline|Pressing/.test(rn)?[i,x,y,93,y<50?7:93]:[i,x,y,89,y<50?40:60]);
+ if((g==='fb'&&/Overlapping/.test(rn))||(g==='wb'&&/Complete/.test(rn)))a.push([i,x,y,Math.min(82,x+32),y<50?5:95]);
+ if(g==='cm'&&Q.str.has('runners'))a.push([i,x,y,x+24,y<50?42:58]);
+ if(g==='st'&&Q.style==='break')a.push([i,x,y,95,y])});return a.slice(0,6)}
+const zoneFor=()=>Q.style==='press'||Q.line==='high'?[[60,12,95,88]]:Q.line==='deep'?[[3,16,30,84]]:Q.style==='ball'?[[36,24,62,76]]:[];
+const PG={GK:['gk'],DEF:['cb'],FB:['fb','wb'],MID:['dm','cm'],AM:['am','cm'],W:['w','wb','am'],ST:['st','am']};
+let bench=[];
+function placeNames(f){const nm=FORM[f].map(()=>'');bench=[];MY.forEach(p=>{let k=-1;for(const g of PG[p.pos]){k=FORM[f].findIndex((r,i)=>GRP[r[0]]===g&&!nm[i]);if(k>=0)break}if(k>=0)nm[k]=p.n;else bench.push(p.n)});return nm}
+const FD={'4-3-3':'Three in midfield and two wingers. It keeps the ball well and presses from the front.','4-2-3-1':'Two holding midfielders protect the defence and free a 10 to create.','3-4-3':'Wing-backs give the width, so the front three can stay narrow and press.','4-4-2':'Two banks of four are hard to break, and two strikers give you an outlet.','3-5-2':'Five in midfield and two up top. Strong through the middle and quick to counter.'};
+const SW={ball:'You want the ball, so the keeper and centre-backs build from the back and a playmaker sets the tempo.',break:'You want to hit on the break, so the shape stays compact and the forwards run in behind.',press:'You want to press high, so the front players hunt the ball and the defence pushes up behind them.',direct:'You want to go direct, so the defence plays long and the forwards win it up top.'};
+const LW={deep:'Defending deep keeps the space behind your back line small.',mid:'A middle block lets you press at the right moment without leaving space behind.',high:'Defending high squeezes the pitch, so the keeper sweeps behind the line.'};
+const XW={wingers:'Your quick wingers get the whole flank to run at.',big9:'Your big striker gets crosses and long balls to win.',ten:'Your creative 10 plays in the space behind the striker.',pair:'Both strikers start, so neither is left alone up top.',fbs:'Your full-backs push on and give the width.',bpd:'Your centre-backs start attacks with passes into midfield.',runners:'Your midfield runners get space to break into the box.'};
+const ST={ball:'Built to Keep the Ball',break:'Built to Hit on the Break',press:'Built to Press High',direct:'Built to Go Direct'};
+let prev=null;
+function suggest(force){const sc={};Object.keys(FORM).forEach(f=>sc[f]=0);const add=o=>{for(const k in o||{})sc[k]+=o[k]};
+ add(W8.style[Q.style]);add(W8.line[Q.line]);Q.str.forEach(v=>add(W8.str[v]));MY.forEach(p=>add(W8.my[p.pos]));if(MY.filter(p=>p.pos==='ST').length>=2)add(W8.str.pair);
+ const rank=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]),f=force||rank[0];
+ prev=JSON.parse(JSON.stringify(S));
+ setShape(f);const R=pickRoles(f);S.r=R;S.i=pickIns(f);S.a=pickRuns(f,R);S.z=zoneFor();S.nm=placeNames(f);sel=null;
+ save();drawZones();drawRuns();drawTokens();panel();
+ const alt=rank.find(x=>x!==f),why=[FD[f],SW[Q.style],LW[Q.line],...[...Q.str].filter(v=>(W8.str[v]||{})[f]).map(v=>XW[v])].slice(0,5);
+ const key=FORM[f].map((r,i)=>({i,g:GRP[r[0]]})).filter(o=>o.g!=='gk'&&o.g!=='cb');
+ const named=S.nm.map((n,i)=>n?`${esc(n)} at ${lab(i)}`:'').filter(Boolean);
+ const el=document.getElementById('sres');el.hidden=false;
+ el.innerHTML=`<div><div class="kk">Suggested</div><h3>${f}, ${ST[Q.style]}</h3><ul class="why">${why.map(w=>`<li>${w}</li>`).join('')}</ul>
+  ${named.length?`<p class="fnote">Your players: ${named.join(', ')}.${bench.length?` No spot yet for ${bench.map(esc).join(', ')}.`:''}</p>`:''}
+  <button class="lk" id="salt">Try ${alt} instead</button> <button class="lk" id="sund" style="margin-left:14px">Undo</button></div>
+  <div><div class="kk">Key roles</div><ul class="kr">${key.map(o=>`<li><span>${NAME[lab(o.i)]}</span><b>${ROLES[o.g][S.r[o.i]][0]}</b></li>`).join('')}</ul>
+  <button class="lk" id="sfit">Find players for this system</button></div>`;
+ document.getElementById('salt').addEventListener('click',()=>suggest(alt));
+ document.getElementById('sund').addEventListener('click',()=>{if(!prev)return;Object.assign(S,prev);prev=null;sh.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f===S.f)));sel=null;render();save();refit();el.hidden=true;live('Suggestion undone')});
+ document.getElementById('sfit').addEventListener('click',()=>{setMode('fit');document.getElementById('m-fit').focus()});
+ live('Board set to '+f+'. '+ST[Q.style]);document.getElementById('sres').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+document.getElementById('sgo').addEventListener('click',()=>suggest());
+const TI=n=>D.T.findIndex(t=>t[0]===n);
+const fitOf=(x,ti)=>{const w=D.T[ti][2];let a=0,b=0;for(const k in w){a+=w[k]*x.p[k];b+=w[k]}return b?Math.round(a/b*x.f):0};
+function drawFit(){const box=document.getElementById('fpl');const age=+document.getElementById('fage').value,mv=+document.getElementById('fmv').value,used=new Set();
+ const slots=S.p.map((_,i)=>i).filter(i=>ATT.has(grp(i)));
+ box.innerHTML=slots.map(i=>{const rn=ROLES[grp(i)][S.r[i]][0],ti=TI(rn);if(ti<0)return '';
+  const list=D.PL.filter(x=>x.a<=age&&x.mv<=mv&&!used.has(x.n)).map(x=>({x,f:fitOf(x,ti)})).sort((a,b)=>b.f-a.f).slice(0,3);list.forEach(o=>used.add(o.x.n));
+  return `<div class="fs2"><h4>${NAME[lab(i)]}</h4><p class="rl">${rn} · <a href="../build/#role=${encodeURIComponent(rn)}">See all</a></p>${list.length?`<ol>${list.map(o=>{const on=S.nm[i]===o.x.n;return `<li><b>${o.x.n}</b><span class="ft">${o.f}<small>fit</small></span><small>${o.x.club} · ${o.x.lg} · ${o.x.a} · €${o.x.mv}m</small><button data-i="${i}" data-n="${o.x.n}" aria-pressed="${on}">${on?'On the board':'Put on the board'}</button></li>`}).join('')}</ol>`:'<p class="fnote">No one fits under these limits. Try a higher age or value.</p>'}</div>`}).join('');
+ box.querySelectorAll('button[data-i]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;S.nm[i]=S.nm[i]===b.dataset.n?'':b.dataset.n;save();drawTokens();drawFit();live(S.nm[i]?S.nm[i]+' put at '+lab(i):'Name taken off')}))}
+['fage','fmv'].forEach(id=>document.getElementById(id).addEventListener('change',drawFit));
+/* layout: vertical pitch on narrow screens */
+const fitO=()=>{const v=document.querySelector('.pw').clientWidth<620;if(v!==vert){vert=v;render()}};
+vert=document.querySelector('.pw').clientWidth<620;render();
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fitO,120)});
+/* share */
+const msg=t=>{const m=document.getElementById('msg');m.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>m.textContent='',3500)};
+document.getElementById('copy').addEventListener('click',async()=>{const o={f:S.f,p:S.p.map(p=>[Math.round(p[0]),Math.round(p[1])]),r:S.r,i:S.i,a:S.a.map(r=>r.map(Math.round)),z:S.z.map(z=>z.map(Math.round)),nm:S.nm};
+ const url=location.href.split('#')[0]+'#s='+enc(o);history.replaceState(null,'',url);
+ try{await navigator.clipboard.writeText(url);msg('Link copied.')}catch(e){msg('Copy the address from the address bar.')}});
+document.getElementById('save').addEventListener('click',()=>{const c=svg.cloneNode(true);c.querySelectorAll('.tk').forEach(t=>t.classList.remove('on'));
+ const _cs=getComputedStyle(document.body),TC=_cs.getPropertyValue('--T').trim(),TD=_cs.getPropertyValue('--Td').trim();const vb=svg.viewBox.baseVal,css=`.tk circle.b{fill:#f1e8d7;stroke:${TC};stroke-width:3}.tk circle.ring{display:none}.tk text.l{font:800 13px Manrope,Arial,sans-serif;fill:${TC}}.tk text.r{font:700 11px Manrope,Arial,sans-serif;fill:#f1e8d7}.run{fill:none;stroke:#e9d9b4;stroke-width:4;stroke-dasharray:12 10;stroke-linecap:round}.zone{fill:rgba(233,217,180,.12);stroke:#e9d9b4;stroke-width:2.5;stroke-dasharray:8 8}`;
+ c.setAttribute('xmlns',NS);c.setAttribute('width',vb.width);c.setAttribute('height',vb.height);c.insertAdjacentHTML('afterbegin',`<style>${css}</style><rect x="0" y="0" width="${vb.width}" height="${vb.height}" fill="${TD}"/>`);
+ const img=new Image(),blob=new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'}),u=URL.createObjectURL(blob);
+ img.onload=()=>{const k=2,cv=document.createElement('canvas'),hd=110;cv.width=vb.width*k;cv.height=(vb.height+hd)*k;const x=cv.getContext('2d');x.scale(k,k);x.fillStyle=TC;x.fillRect(0,0,vb.width,vb.height+hd);
+  x.fillStyle='#f1e8d7';x.font='400 40px "DM Serif Display", Georgia, serif';x.fillText('My '+S.f,30,62);x.font='600 16px Manrope, Arial, sans-serif';x.globalAlpha=.7;x.fillText('Built on Taktikos',30,92);x.globalAlpha=1;
+  x.drawImage(img,0,hd,vb.width,vb.height);URL.revokeObjectURL(u);
+  cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='taktikos-'+S.f+'.png';document.body.appendChild(a);a.click();a.remove();msg('Image saved.')},'image/png')};
+ img.onerror=()=>msg('Could not make the image in this browser.');img.src=u});
+})();
+</script>
+<script src="../lib/site.js"></script>
+</body></html>

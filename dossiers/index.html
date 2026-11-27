@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dossiers · Taktikos</title><meta name="description" content="Scouting reports built on public data: a real problem at a real club, four players who could solve it, and a verdict.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/pages.css"><link rel="stylesheet" href="../lib/site.css">
+<style>
+body{--P:#1f4b37;--F1:#2a5a44;--F2:#163828;--cd1:#2c5e47;--cd2:#173d2c;--cd3:#0b2419;transition:background-color .4s}
+body.pc-ox{--F:#5b1f26;--F1:#74303a;--F2:#3d1218;--cd1:#6a2630;--cd2:#43151b;--cd3:#270a0e}
+body.pc-pl{--F:#43284a;--F1:#58395f;--F2:#2b1731;--cd1:#523159;--cd2:#331d38;--cd3:#1d0f20}
+body.pc-oc{--F:#7a5216;--F1:#94691f;--F2:#55380c;--cd1:#86601d;--cd2:#5a3c0e;--cd3:#341f05}
+body.pc-ol{--F:#47491b;--F1:#5c5f25;--F2:#303111;--cd1:#55581f;--cd2:#383a12;--cd3:#1f2008}
+.dz,.night,.map,.vp,.tlv li::before,.why li::before,.br u,.pph .slot{transition:background .45s,border-color .45s}
+.pcr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 26px;padding:10px 14px;border:1px solid rgba(233,217,180,.32);border-radius:99px;width:fit-content;max-width:100%}
+.pcr>span{font:700 11px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.pcr button{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 Manrope,sans-serif;color:var(--c);background:none;border:0;padding:6px 8px;border-radius:99px;cursor:pointer}
+.pcr button i{width:18px;height:18px;border-radius:50%;background:var(--sw);box-shadow:0 0 0 2px var(--c) inset,0 0 0 1px rgba(0,0,0,.25)}
+.pcr button[aria-pressed=true]{background:var(--c);color:var(--k)}
+.pcr button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--c) inset,0 0 0 1px var(--k)}
+.pcr button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media (max-width:640px){.pcr{border-radius:18px}}
+@media (prefers-reduced-motion:reduce){body,.dz,.night,.map,.vp,.pph .slot{transition:none}}
+.dz{background:var(--F);color:var(--c);padding:clamp(40px,6vw,72px) 0 0}
+.dzg{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:center}
+.dz .lb{font-size:clamp(18px,2vw,22px)}
+.dz h1{font-size:clamp(38px,5.6vw,62px)}
+.kn4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border-top:1px solid rgba(241,232,215,.3);margin-top:26px;padding-top:14px}
+.kn4 span{display:block;font:600 12.5px/1.5 Manrope,sans-serif;opacity:.8}
+.kn4 b{font:400 clamp(24px,2.6vw,30px)/1.1 'DM Serif Display',serif;white-space:nowrap}
+.kn4 .buy{color:var(--g)}
+/* flip card */
+.fc{perspective:1100px;width:250px;aspect-ratio:5/7;border:0;padding:0;background:none;cursor:pointer;display:block;justify-self:center}
+.fci{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform:rotate(-3deg)}
+.fc[aria-pressed=true] .fci{transform:rotate(-3deg) rotateY(180deg)}
+.fs{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:18px;background:linear-gradient(155deg,var(--cd1),var(--cd2) 55%,var(--cd3));border:1px solid rgba(233,217,180,.45);color:#f1e8d7;box-shadow:0 22px 44px rgba(0,0,0,.35);display:flex;flex-direction:column;text-align:left;overflow:hidden}
+.fs::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(233,217,180,.16) 45%,rgba(255,255,255,.05) 50%,transparent 62%);background-size:250% 100%;animation:sheen 5s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.fb{transform:rotateY(180deg)}
+.fct{display:flex;justify-content:space-between;font:800 11px/1 Manrope,sans-serif;letter-spacing:.1em}.fct i{font-style:normal;color:var(--g)}
+.fs .pz{display:flex;flex:1;align-items:center;justify-content:center;margin:12px 0 10px}
+.fs>b{font:400 26px/1 'DM Serif Display',serif}
+.fs small{font:600 12px/1.5 Manrope,sans-serif;opacity:.75}
+.fcv{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(241,232,215,.2);margin-top:auto;padding-top:8px;font:600 12px Manrope,sans-serif}.fcv b{font:400 22px 'DM Serif Display',serif;color:var(--g)}
+.fb dl{display:grid;grid-template-columns:1fr auto;gap:0;margin:12px 0 0;font:600 13px/1 Manrope,sans-serif}
+.fb dt,.fb dd{padding:9px 0;border-bottom:1px solid rgba(241,232,215,.15);margin:0}.fb dd{font:400 18px/1 'DM Serif Display',serif;color:var(--g);text-align:right}
+.fhint{display:block;text-align:center;font:700 10px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:14px}
+/* the player: feature */
+.ft{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(32px,5vw,72px);align-items:start}
+.ft h2{font-size:clamp(34px,4.4vw,54px);line-height:1.08;margin:0 0 16px;text-wrap:balance}
+.ft h2 i{color:var(--F)}
+.ft .dek{font:italic 400 clamp(19px,2vw,23px)/1.55 Newsreader,serif;margin:0 0 26px;max-width:58ch;text-wrap:pretty;opacity:.9}
+.art{max-width:64ch}
+.art p{font:400 clamp(17px,1.75vw,19px)/1.75 Newsreader,serif;margin:0 0 18px;text-wrap:pretty}
+.art p:first-child::first-letter{float:left;font:400 4.6em/.82 'DM Serif Display',serif;color:var(--F);margin:.06em .1em 0 0}
+.art h3{font-size:clamp(22px,2.2vw,26px);margin:30px 0 10px}
+.art p.pq{font:italic 400 clamp(24px,2.6vw,30px)/1.3 'DM Serif Display',serif;color:var(--F);margin:30px 0;padding:6px 0 6px 22px;border-left:3px solid var(--F)}
+.side{display:flex;flex-direction:column;gap:18px}
+.night{background:var(--F);color:var(--c);border-radius:18px;padding:18px 20px}
+.night .kk{color:var(--g);opacity:1;margin-bottom:8px}
+.night .sc{font:400 34px/1 'DM Serif Display',serif;margin:0 0 4px}
+.night small{font:600 12px/1.4 Manrope,sans-serif;opacity:.75}
+.night dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(241,232,215,.25)}
+.night dt{font:600 11px/1.3 Manrope,sans-serif;opacity:.75}.night dd{margin:2px 0 0;font:400 24px/1 'DM Serif Display',serif;color:var(--g)}
+.sbx{background:var(--t);border-radius:18px;padding:18px 20px}
+.sbx .kk{margin-bottom:10px}
+.tlv{list-style:none;margin:0;padding:0;position:relative}
+.tlv::before{content:'';position:absolute;left:5px;top:8px;bottom:8px;border-left:1.5px solid var(--r)}
+.tlv li{position:relative;padding:0 0 12px 24px;font:600 13px/1.45 Manrope,sans-serif}
+.tlv li:last-child{padding-bottom:0}
+.tlv li::before{content:'';position:absolute;left:0;top:4px;width:9px;height:9px;border-radius:50%;background:var(--c);border:1.5px solid var(--F)}
+.tlv li.now::before{background:var(--F)}
+.tlv b{display:block;font:400 17px/1.25 'DM Serif Display',serif}.tlv b span{font:700 11px/1 Manrope,sans-serif;letter-spacing:.08em;opacity:.6;margin-right:6px}
+.tlv small{display:block;font:600 12.5px/1.45 Manrope,sans-serif;opacity:.75}
+.offp{list-style:none;margin:0;padding:0}
+.offp li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--r);font:600 13.5px/1.45 Manrope,sans-serif}
+.offp li:last-child{border:0;padding-bottom:0}
+.offp li::before{content:'★';color:var(--F);font-size:12px;line-height:1.7}
+.pph{margin:0}
+.pph .slot{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--F1),var(--F) 55%,var(--F2));display:flex;align-items:flex-end;justify-content:center}
+.pph .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pph .slot svg{width:72%;height:auto;color:rgba(241,232,215,.22)}
+.pph .slot span{position:absolute;top:14px;left:14px;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c);background:rgba(28,26,23,.35);border:1px dashed rgba(241,232,215,.5);border-radius:999px;padding:7px 11px}
+.pph figcaption{font:600 12px/1.45 Manrope,sans-serif;opacity:.65;margin-top:8px}
+.smp{font:600 12px/1.5 Manrope,sans-serif;opacity:.6;margin:8px 0 0}
+@media (max-width:900px){.ft{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+/* the five parts */
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:clamp(30px,4vw,46px);border-top:1px solid rgba(241,232,215,.25)}
+.tab{display:flex;align-items:center;gap:12px;padding:18px 6px 22px;background:none;border:0;color:var(--c);cursor:pointer;text-align:left;font:600 14px/1.25 Manrope,sans-serif;opacity:.7;transition:opacity .25s;position:relative}
+.tab:hover{opacity:1}
+.tab i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(241,232,215,.55);font:400 20px/1 'DM Serif Display',serif;font-style:normal;transition:background .3s,color .3s,border-color .3s}
+.tab[aria-selected=true]{opacity:1}
+.tab[aria-selected=true] i{background:var(--g);color:var(--F);border-color:var(--g)}
+.tab[aria-selected=true]::after{content:'';position:absolute;left:28px;bottom:-1px;width:0;height:0;border:10px solid transparent;border-bottom-color:var(--c);transform:translateX(-50%)}
+.tab span small{display:block;font:600 11px/1.3 Manrope,sans-serif;opacity:.7;margin-top:2px}
+.pnl{padding:clamp(36px,5vw,64px) 0 clamp(44px,6vw,72px)}
+.pt{display:none}.pt.on{display:block;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pk{font:700 11px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--F);margin-bottom:10px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:start}
+.body{font-size:clamp(17px,1.8vw,19px);margin:0 0 16px;max-width:60ch}
+.stamp{display:inline-grid;place-items:center;width:128px;height:128px;border-radius:50%;border:4px double var(--F);color:var(--F);font:400 40px/1 'DM Serif Display',serif;transform:rotate(-8deg);margin-bottom:18px}
+.stamp>span{display:flex;flex-direction:column;align-items:center;gap:6px}.stamp small{display:block;font:700 9.5px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.why{list-style:none;margin:0 0 20px;padding:0;counter-reset:w}
+.why li{counter-increment:w;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--r);font-size:17px;line-height:1.5}
+.why li::before{content:counter(w);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--F);color:var(--c);font:400 16px/1 'DM Serif Display',serif}
+.why b{font-weight:600}
+.risk{background:var(--t);border-left:4px solid var(--red);border-radius:0 14px 14px 0;padding:16px 20px;font-size:16.5px;line-height:1.55}
+.risk .kk{color:var(--red);opacity:1}
+.pq{font:italic 400 clamp(26px,3.2vw,36px)/1.25 'DM Serif Display',serif;color:var(--F);margin:26px 0 0;text-wrap:balance}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 120px 34px;gap:12px;align-items:center;padding:9px 0;font:600 14px/1.3 Manrope,sans-serif}
+.br i{height:8px;border-radius:99px;background:var(--r);overflow:hidden;display:block}
+.br u{display:block;height:100%;border-radius:99px;background:var(--F);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.br.lo u{background:var(--red)}
+.pt.on .br u{width:var(--v)}
+.br b{font:400 19px/1 'DM Serif Display',serif;text-align:right}
+.br.lo b{color:var(--red)}
+.cap{font:italic 400 15px/1.5 Newsreader,serif;opacity:.75;margin:12px 0 0}
+.pzl{display:flex;justify-content:center}.pzl svg{max-width:100%;height:auto}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.lists ul{list-style:none;margin:0;padding:0;font:600 14px/1.5 Manrope,sans-serif}
+.lists li{padding:8px 0 8px 22px;position:relative;border-bottom:1px solid var(--r)}
+.lists li::before{content:'+';position:absolute;left:0;color:var(--F);font-weight:800}
+.lists .wo li::before{content:'−';color:var(--red)}
+.map{background:var(--F);border-radius:18px;padding:16px}
+.map svg{display:block;width:100%;height:auto}
+.map .lg{display:flex;gap:18px;margin-top:10px;font:600 12px/1 Manrope,sans-serif;color:var(--c)}
+.map .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.g3{display:grid;grid-template-columns:240px minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.vp{background:var(--F);border-radius:18px;padding:14px}.vp svg{display:block;width:100%;height:auto}
+.vb{margin:6px 0 18px}
+.vb div{display:grid;grid-template-columns:96px minmax(0,1fr) 54px;gap:10px;align-items:center;padding:6px 0;font:600 13px/1.3 Manrope,sans-serif}
+.vb i{height:22px;border-radius:6px;display:block;background:var(--r);overflow:hidden}.vb u{display:block;height:100%;background:#a9a08c;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.vb .us u{background:var(--F)}
+.pt.on .vb u{width:var(--v)}
+.vb b{font:400 19px/1 'DM Serif Display',serif;text-align:right}
+.sim{list-style:none;margin:0;padding:0}
+.sim li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--r);font:400 17px/1.3 'DM Serif Display',serif}
+.sim li span{font:600 12.5px/1.4 Manrope,sans-serif;opacity:.7;text-align:right}
+.nx{display:flex;justify-content:flex-end;margin-top:34px;border-top:1px solid var(--r);padding-top:18px}
+.nx button{font:600 14px/1 Manrope,sans-serif;background:none;border:0;color:var(--F);cursor:pointer;padding:10px 0}
+.nx button:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){.g3{grid-template-columns:200px minmax(0,1fr)}.g3>:last-child{grid-column:1/-1}}
+@media (max-width:760px){
+ .dzg{grid-template-columns:1fr}.fc{width:220px}
+ .kn4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+ .tab i{width:38px;height:38px;font-size:17px}
+ .tab{flex-direction:column;text-align:center;gap:8px;padding:16px 2px 20px;font-size:11.5px}
+ .tab span small{display:none}
+ .tab[aria-selected=true]::after{left:50%}
+ .g2,.g3,.lists{grid-template-columns:1fr}
+ .vp{max-width:260px}
+}
+@media (prefers-reduced-motion:reduce){.fci,.br u,.vb u{transition:none}.fs::after{animation:none}.pt.on{animation:none}}
+</style></head><body class="pp">
+<div class="nav"><b>Taktikos</b><span>Reports</span></div>
+<main>
+<section class="dz"><div class="wrap">
+ <div class="dzg">
+  <button class="fc" id="fc" aria-pressed="false" aria-label="Scout card for Player A. Tap to flip."><span class="fci">
+   <span class="fs ff"><span class="fct"><span>Player A</span><i>FIT 89</i></span><span class="pz"><svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><path d="M85.0,85.0 L85.0,4.0 A81.0,81.0 0 0 1 139.3,24.9 Z" fill="rgba(241,232,215,.12)"/><path d="M85.0,85.0 L85.0,9.7 A75.3,75.3 0 0 1 135.5,29.1 Z" fill="#e9d9b4"/><path d="M85.0,85.0 L142.3,27.7 A81.0,81.0 0 0 1 165.9,81.0 Z" fill="rgba(241,232,215,.12)"/><path d="M85.0,85.0 L135.4,34.6 A71.3,71.3 0 0 1 156.2,81.4 Z" fill="#e9d9b4"/><path d="M85.0,85.0 L166.0,85.0 A81.0,81.0 0 0 1 145.1,139.3 Z" fill="rgba(241,232,215,.12)"/><path d="M85.0,85.0 L153.0,85.0 A68.0,68.0 0 0 1 135.5,130.6 Z" fill="#e9d9b4"/><path d="M85.0,85.0 L142.3,142.3 A81.0,81.0 0 0 1 89.0,165.9 Z" fill="rgba(241,232,215,.12)"/><path d="M85.0,85.0 L130.2,130.2 A64.0,64.0 0 0 1 88.2,148.9 Z" fill="#e9d9b4"/><path d="M85.0,85.0 L85.0,166.0 A81.0,81.0 0 0 1 30.7,145.1 Z" fill="rgba(241,232,215,.12)"/><path d="M85.0,85.0 L85.0,142.5 A57.5,57.5 0 0 1 46.4,127.6 Z" fill="#e9d9b4"/><path d="M85.0,85.0 L27.7,142.3 A81.0,81.0 0 0 1 4.1,89.0 Z" fill="rgba(241,232,215,.12)"/><path d="M85.0,85.0 L48.3,121.7 A51.8,51.8 0 0 1 33.2,87.6 Z" fill="#e9d9b4"/><path d="M85.0,85.0 L4.0,85.0 A81.0,81.0 0 0 1 24.9,30.7 Z" fill="rgba(241,232,215,.12)"/><path d="M85.0,85.0 L51.8,85.0 A33.2,33.2 0 0 1 60.4,62.7 Z" fill="#e9d9b4"/><path d="M85.0,85.0 L27.7,27.7 A81.0,81.0 0 0 1 81.0,4.1 Z" fill="rgba(241,232,215,.12)"/><path d="M85.0,85.0 L72.4,72.4 A17.8,17.8 0 0 1 84.1,67.2 Z" fill="#e9d9b4"/></svg></span><b>Player A</b><small>Club A · Eredivisie · 21</small><span class="fcv"><span>Our value</span><b>€24m</b></span></span>
+   <span class="fs fb"><span class="fct"><span>Player A</span><i>KEY NUMBERS</i></span><dl><dt>Age</dt><dd>21</dd><dt>Foot</dt><dd>Left</dd><dt>Minutes</dt><dd>2,140</dd><dt>Goals</dt><dd>11</dd><dt>Assists</dt><dd>7</dd><dt>Market value</dt><dd>€14m</dd></dl><span class="fcv"><span>Our value</span><b>€24m</b></span></span>
+  </span></button>
+  <div><div class="lb">Dossier · Inverted Winger</div><h1>The €24m Winger <i>Priced at €14m</i></h1><p class="sf">Player A cuts inside, shoots early and presses like a full-back. At 21, his numbers already look like a top-five-league starter's.</p>
+   <div class="kn4"><div><span>Fit</span><b>89</b></div><div><span>Market value</span><b>€14m</b></div><div><span>Our value</span><b>€24m</b></div><div><span>Verdict</span><b class="buy">Buy</b></div></div></div>
+ </div>
+ <span class="fhint" style="text-align:left">Tap the card to flip it</span>
+ <div class="tabs" role="tablist" aria-label="Report sections">
+  <button class="tab" role="tab" id="t1" aria-controls="s1" aria-selected="true"><i>1</i><span>The Player<small>His Story</small></span></button>
+  <button class="tab" role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1"><i>2</i><span>The Verdict<small>Buy, and Why</small></span></button>
+  <button class="tab" role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1"><i>3</i><span>The Numbers<small>Best and Weakest</small></span></button>
+  <button class="tab" role="tab" id="t4" aria-controls="s4" aria-selected="false" tabindex="-1"><i>4</i><span>The Eye Test<small>How He Plays</small></span></button>
+  <button class="tab" role="tab" id="t5" aria-controls="s5" aria-selected="false" tabindex="-1"><i>5</i><span>Where He Fits<small>Roles and Value</small></span></button>
+ </div>
+</div></section>
+<section class="pnl"><div class="wrap">
+ <div class="pt on" id="s1" role="tabpanel" aria-labelledby="t1"><div class="ft">
+  <div><div class="pk">The Player</div><h2>Released at 15 for Being Too Small. <i>Now Nobody Can Catch Him.</i></h2>
+   <p class="dek">Against Club B on Thursday night, Player A scored one, made another and spent ninety minutes running at a full-back who will be glad to forget him. Here is who he is.</p>
+   <div class="art">
+    <p>The first thing you noticed was how often he wanted the ball. Club A were a goal down after twenty minutes, the away end was loud, and the 21-year-old kept dropping back towards halfway to ask for it. By half-time he had turned the game. He set up the equaliser with a cut-back nobody else on the pitch had seen, then scored the winner himself, curled in off his left foot from the edge of the box before the keeper had moved.</p>
+    <p>That is the player in one move. He starts wide on the left, takes his full-back on and cuts inside onto the foot everyone knows he will use. Defenders know what is coming and still cannot stop it, because he shoots earlier than anyone expects.</p>
+    <p class="pq">“He shoots before the defence has set. That is the whole trick, and nobody has solved it yet.”</p>
+    <h3>The Long Way Round</h3>
+    <p>It nearly did not happen. Club E let him go at 15 because they thought he was too small, and for a year he played for his school and little else. Club F, then in the second division, gave him a trial and a debut at 17. Two seasons later Club A paid €1.5m for him, a fee that already looks like a mistake on the selling side.</p>
+    <h3>What Sets Him Apart</h3>
+    <p>It is the work nobody films. He presses more in the final third than almost any winger in his league, and he is usually the first to start the press and the last to stop. Plenty of young wingers can beat a man. Very few care this much about winning the ball back once they have lost it.</p>
+    <h3>Off the Pitch</h3>
+    <p>He is quieter than he plays. He grew up a Club C fan, so beating their oldest rival meant more than the goal. He wears 77 because his older brother wore 7, and he still messages his first youth coach after every game, win or lose.</p>
+   </div>
+   <p class="smp">Sample copy. Player A and every club, quote and fact here are made up to show how a report reads.</p></div>
+  <aside class="side">
+   <figure class="pph"><div class="slot"><span>Player photo</span><svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="34" r="19" fill="currentColor"/><path d="M8 110C10 80 28 64 50 64S90 80 92 110Z" fill="currentColor"/></svg></div><figcaption>Player A celebrating the winner against Club B. Photo credit goes here.</figcaption></figure>
+   <div class="night"><div class="kk">The Night</div><p class="sc">Club A 2–1 Club B</p><small>Europa League · Thursday</small><dl><div><dt>Goals</dt><dd>1</dd></div><div><dt>Assists</dt><dd>1</dd></div><div><dt>Dribbles won</dt><dd>6</dd></div></dl></div>
+   <div class="sbx"><div class="kk">Career Path</div><ol class="tlv">
+    <li><b><span>2011</span>Club D</b><small>Starts at his hometown club, aged six</small></li>
+    <li><b><span>2020</span>Club E</b><small>Released at 15 for being too small</small></li>
+    <li><b><span>2022</span>Club F</b><small>Debut at 17 in the second division</small></li>
+    <li class="now"><b><span>2024</span>Club A</b><small>Signs for €1.5m. 11 goals and 7 assists last season</small></li></ol></div>
+   <div class="sbx"><div class="kk">Off the Pitch</div><ul class="offp"><li>Grew up a Club C fan</li><li>Wears 77 for his older brother's 7</li><li>Messages his first youth coach after every game</li><li>Kicks with his left, writes with his right</li></ul></div>
+  </aside></div>
+  <div class="nx"><button data-go="2">Next: The Verdict →</button></div></div>
+ <div class="pt" id="s2" role="tabpanel" aria-labelledby="t2" hidden><div class="g2">
+  <div><div class="stamp"><span>Buy<small>The verdict</small></span></div><h2>Sign Him Before <i style="color:var(--F)">the Market Catches Up</i></h2><p class="body">Player A is the best inverted winger outside the big five leagues on our numbers, and he costs less than half of what his output says he is worth.</p></div>
+  <div><ol class="why"><li><span><b>Elite chance creation.</b> Top 7% for shot-creating actions among wingers in his league.</span></li><li><span><b>He presses.</b> Top 16% for pressures in the final third, rare for a creative winger.</span></li><li><span><b>The price is wrong.</b> Our model values him at €24m. His market value is €14m.</span></li></ol>
+   <div class="risk"><div class="kk">The risk</div>A thin frame. He loses most physical duels, so a league with less space and more contact will test him.</div>
+   <p class="pq">"A €24m player at a €14m price."</p></div></div>
+  <div class="nx"><button data-go="3">Next: The Numbers →</button></div></div>
+ <div class="pt" id="s3" role="tabpanel" aria-labelledby="t3" hidden><div class="g2">
+  <div><div class="pk">Percentiles against wingers in his league</div><div class="pzl"><svg viewBox="0 0 484 360" width="484" height="360" role="img" aria-label="Percentile wedges for Player A"><path d="M242.0,180.0 L242.0,34.0 A146.0,146.0 0 0 1 339.9,71.7 Z" fill="#e6dcc8"/><path d="M242.0,180.0 L242.0,44.2 A135.8,135.8 0 0 1 333.1,79.3 Z" fill="#1f4b37" style="fill:var(--F)"/><text x="299.5" y="34.7" text-anchor="start" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1c1a17">Shot-creating <tspan fill="#1f4b37" style="fill:var(--F)">93</tspan></text><path d="M242.0,180.0 L345.2,76.8 A146.0,146.0 0 0 1 387.8,172.7 Z" fill="#e6dcc8"/><path d="M242.0,180.0 L332.8,89.2 A128.5,128.5 0 0 1 370.3,173.6 Z" fill="#1f4b37" style="fill:var(--F)"/><text x="388.2" y="119.1" text-anchor="start" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1c1a17">Prog. carries <tspan fill="#1f4b37" style="fill:var(--F)">88</tspan></text><path d="M242.0,180.0 L388.0,180.0 A146.0,146.0 0 0 1 350.3,277.9 Z" fill="#e6dcc8"/><path d="M242.0,180.0 L364.6,180.0 A122.6,122.6 0 0 1 332.9,262.3 Z" fill="#1f4b37" style="fill:var(--F)"/><text x="391.3" y="241.5" text-anchor="start" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1c1a17">Pressures <tspan fill="#1f4b37" style="fill:var(--F)">84</tspan></text><path d="M242.0,180.0 L345.2,283.2 A146.0,146.0 0 0 1 249.3,325.8 Z" fill="#e6dcc8"/><path d="M242.0,180.0 L323.6,261.6 A115.3,115.3 0 0 1 247.8,295.2 Z" fill="#1f4b37" style="fill:var(--F)"/><text x="306.9" y="330.2" text-anchor="start" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1c1a17">Dribbles <tspan fill="#1f4b37" style="fill:var(--F)">79</tspan></text><path d="M242.0,180.0 L242.0,326.0 A146.0,146.0 0 0 1 144.1,288.3 Z" fill="#e6dcc8"/><path d="M242.0,180.0 L242.0,283.7 A103.7,103.7 0 0 1 172.5,256.9 Z" fill="#1f4b37" style="fill:var(--F)"/><text x="184.5" y="333.3" text-anchor="end" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1c1a17">xG <tspan fill="#1f4b37" style="fill:var(--F)">71</tspan></text><path d="M242.0,180.0 L138.8,283.2 A146.0,146.0 0 0 1 96.2,187.3 Z" fill="#e6dcc8"/><path d="M242.0,180.0 L175.9,246.1 A93.4,93.4 0 0 1 148.7,184.7 Z" fill="#1f4b37" style="fill:var(--F)"/><text x="95.8" y="248.9" text-anchor="end" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1c1a17">Assists <tspan fill="#1f4b37" style="fill:var(--F)">64</tspan></text><path d="M242.0,180.0 L96.0,180.0 A146.0,146.0 0 0 1 133.7,82.1 Z" fill="#e6dcc8"/><path d="M242.0,180.0 L182.1,180.0 A59.9,59.9 0 0 1 197.6,139.8 Z" fill="#9a3b2e"/><text x="92.7" y="126.5" text-anchor="end" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1c1a17">Pass comp. <tspan fill="#9a3b2e">41</tspan></text><path d="M242.0,180.0 L138.8,76.8 A146.0,146.0 0 0 1 234.7,34.2 Z" fill="#e6dcc8"/><path d="M242.0,180.0 L219.3,157.3 A32.1,32.1 0 0 1 240.4,147.9 Z" fill="#9a3b2e"/><text x="177.1" y="37.8" text-anchor="end" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#1c1a17">Aerials <tspan fill="#9a3b2e">22</tspan></text><circle cx="242.0" cy="180.0" r="36.5" fill="none" stroke="#f1e8d7" stroke-width="1" opacity=".7"/><circle cx="242.0" cy="180.0" r="73.0" fill="none" stroke="#f1e8d7" stroke-width="1" opacity=".7"/><circle cx="242.0" cy="180.0" r="109.5" fill="none" stroke="#f1e8d7" stroke-width="1" opacity=".7"/></svg></div></div>
+  <div><h3>Best</h3><div class="br"><span>Shot-creating actions</span><i><u style="--v:93%"></u></i><b>93</b></div><div class="br"><span>Progressive carries</span><i><u style="--v:88%"></u></i><b>88</b></div><div class="br"><span>Pressures in final third</span><i><u style="--v:84%"></u></i><b>84</b></div><h3 style="margin-top:22px">Weakest</h3><div class="br lo"><span>Aerial duels won</span><i><u style="--v:22%"></u></i><b>22</b></div><div class="br lo"><span>Pass completion</span><i><u style="--v:41%"></u></i><b>41</b></div><p class="cap">Every number is per 90 minutes, ranked from 0 to 100 against wingers in the Eredivisie.</p></div></div>
+  <div class="nx"><button data-go="4">Next: The Eye Test →</button></div></div>
+ <div class="pt" id="s4" role="tabpanel" aria-labelledby="t4" hidden><div class="g2">
+  <div><div class="map"><svg viewBox="0 0 1040 460" width="1040" height="460" aria-hidden="true"><rect x="6" y="6" width="1028" height="448" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5" rx="3"/><line x1="520.0" y1="6" x2="520.0" y2="454" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><circle cx="520.0" cy="230.0" r="58.24" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><rect x="6" y="95.6" width="164.48" height="268.8" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><rect x="6" y="162.8" width="56.54" height="134.4" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><rect x="869.52" y="95.6" width="164.48" height="268.8" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><rect x="977.46" y="162.8" width="56.54" height="134.4" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><circle cx="572" cy="104" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="599" cy="79" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="410" cy="59" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="970" cy="184" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="619" cy="66" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="481" cy="145" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="406" cy="29" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="566" cy="156" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="811" cy="112" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="732" cy="95" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="991" cy="85" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="632" cy="96" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="731" cy="146" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="901" cy="263" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="668" cy="185" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="792" cy="65" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="660" cy="115" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="448" cy="76" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="929" cy="236" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="916" cy="120" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="630" cy="129" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="515" cy="121" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="727" cy="99" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="939" cy="227" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="923" cy="231" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="616" cy="85" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="409" cy="78" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="366" cy="64" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="923" cy="192" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="460" cy="84" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="907" cy="273" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="663" cy="175" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="535" cy="22" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="712" cy="20" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="600" cy="56" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="576" cy="47" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="837" cy="109" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="696" cy="189" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="531" cy="161" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="996" cy="265" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="598" cy="96" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="764" cy="232" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="875" cy="78" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="787" cy="255" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="864" cy="221" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="670" cy="72" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="985" cy="145" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="622" cy="90" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="880" cy="91" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="893" cy="271" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="785" cy="135" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="715" cy="127" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="892" cy="105" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="526" cy="73" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="633" cy="60" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="738" cy="241" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="483" cy="16" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="828" cy="179" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="574" cy="112" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="542" cy="169" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="947" cy="155" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="756" cy="96" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="706" cy="91" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="966" cy="116" r="7" fill="#e9d9b4" opacity=".85"/><circle cx="905" cy="190" r="11" fill="#f1e8d7" stroke="#9a3b2e" stroke-width="4"/><circle cx="930" cy="240" r="11" fill="#f1e8d7" stroke="#9a3b2e" stroke-width="4"/><circle cx="860" cy="205" r="11" fill="#f1e8d7" stroke="#9a3b2e" stroke-width="4"/><circle cx="950" cy="215" r="11" fill="#f1e8d7" stroke="#9a3b2e" stroke-width="4"/><defs><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f1e8d7"/></marker></defs><path d="M640 70 Q820 70 880 180" fill="none" stroke="#f1e8d7" stroke-width="4" stroke-dasharray="10 10" marker-end="url(#am)"/></svg><div class="lg"><span><i style="background:#e9d9b4"></i>Touch</span><span><i style="background:#f1e8d7;box-shadow:0 0 0 2px #9a3b2e inset"></i>Shot</span></div></div><p class="cap">Every touch from his last league game. He starts wide on the left and finishes inside.</p></div>
+  <div><h2>The <i style="color:var(--F)">Eye Test</i></h2><p class="body">Stands wide, receives on the half-turn and goes straight at the full-back. He cuts inside onto his left foot and shoots early, before the defence can set. Without the ball he is the first to press.</p>
+   <div class="lists"><div><div class="kk">Strengths</div><ul><li>Beats his man one against one</li><li>Shoots early from the left channel</li><li>Presses from the front</li></ul></div><div><div class="kk">Watch-outs</div><ul class="wo"><li>Loses physical duels</li><li>Rarely wins the ball in the air</li><li>Forces the pass when tired</li></ul></div></div></div></div>
+  <div class="nx"><button data-go="5">Next: Where He Fits →</button></div></div>
+ <div class="pt" id="s5" role="tabpanel" aria-labelledby="t5" hidden><div class="g3">
+  <div><div class="vp"><svg viewBox="0 0 220 360" width="220" height="360" aria-hidden="true"><rect x="6" y="6" width="208" height="348" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5" rx="3"/><line x1="6" y1="180.0" x2="214" y2="180.0" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><circle cx="110.0" cy="180.0" r="27.04" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><rect x="47.6" y="6" width="124.8" height="55.68" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><rect x="78.8" y="6" width="62.4" height="19.14" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><rect x="47.6" y="298.32" width="124.8" height="55.68" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><rect x="78.8" y="334.86" width="62.4" height="19.14" fill="none" stroke="rgba(241,232,215,.45)" stroke-width="1.5"/><defs><marker id="av" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e9d9b4"/></marker></defs><path d="M48 76 Q60 40 92 34" fill="none" stroke="#e9d9b4" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#av)"/><circle cx="110" cy="330" r="11" fill="rgba(241,232,215,.85)" stroke="#163828" stroke-width="2"/><text x="110" y="334" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="8" fill="#163828">GK</text><circle cx="30" cy="270" r="11" fill="rgba(241,232,215,.85)" stroke="#163828" stroke-width="2"/><text x="30" y="274" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="8" fill="#163828">LB</text><circle cx="85" cy="280" r="11" fill="rgba(241,232,215,.85)" stroke="#163828" stroke-width="2"/><text x="85" y="284" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="8" fill="#163828">CB</text><circle cx="135" cy="280" r="11" fill="rgba(241,232,215,.85)" stroke="#163828" stroke-width="2"/><text x="135" y="284" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="8" fill="#163828">CB</text><circle cx="190" cy="270" r="11" fill="rgba(241,232,215,.85)" stroke="#163828" stroke-width="2"/><text x="190" y="274" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="8" fill="#163828">RB</text><circle cx="110" cy="215" r="11" fill="rgba(241,232,215,.85)" stroke="#163828" stroke-width="2"/><text x="110" y="219" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="8" fill="#163828">DM</text><circle cx="65" cy="180" r="11" fill="rgba(241,232,215,.85)" stroke="#163828" stroke-width="2"/><text x="65" y="184" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="8" fill="#163828">CM</text><circle cx="155" cy="180" r="11" fill="rgba(241,232,215,.85)" stroke="#163828" stroke-width="2"/><text x="155" y="184" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="8" fill="#163828">CM</text><circle cx="40" cy="90" r="15" fill="#e9d9b4" stroke="#163828" stroke-width="2"/><text x="40" y="94" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="10" fill="#163828">LW</text><circle cx="110" cy="70" r="11" fill="rgba(241,232,215,.85)" stroke="#163828" stroke-width="2"/><text x="110" y="74" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="8" fill="#163828">ST</text><circle cx="180" cy="90" r="11" fill="rgba(241,232,215,.85)" stroke="#163828" stroke-width="2"/><text x="180" y="94" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="8" fill="#163828">RW</text></svg></div><p class="cap">Best from the left, cutting in.</p></div>
+  <div><h3>Fit by Role</h3><div class="br"><span>Inverted Winger</span><i><u style="--v:89%"></u></i><b>89</b></div><div class="br"><span>Inside Forward</span><i><u style="--v:84%"></u></i><b>84</b></div><div class="br"><span>Wide Forward</span><i><u style="--v:78%"></u></i><b>78</b></div><div class="br"><span>Touchline Winger</span><i><u style="--v:61%"></u></i><b>61</b></div><h3 style="margin-top:22px">The Value Gap</h3><div class="vb"><div><span>Market value</span><i><u style="--v:46%"></u></i><b>€14m</b></div><div class="us"><span>Our value</span><i><u style="--v:80%"></u></i><b>€24m</b></div></div></div>
+  <div><h3>Players Like Him</h3><ul class="sim"><li>Player Q<span>Belgian Pro League · 22 · fit 84</span></li><li>Player R<span>Liga Portugal · 23 · fit 82</span></li><li>Player T<span>Austrian Bundesliga · 20 · fit 79</span></li></ul>
+   <a class="btn" style="margin-top:22px" href="../build/#role=Inverted%20Winger">Find more like him</a></div></div>
+  <div class="nx"><button data-go="1">Back to The Player ↑</button></div></div>
+</div></section>
+</main>
+<div class="foot"><span>Data: API-Football, Understat. Market values: Transfermarkt. Sample player and numbers.</span><span>Taktikos</span></div>
+<script>
+(()=>{const fc=document.getElementById('fc');fc.addEventListener('click',()=>fc.setAttribute('aria-pressed',String(fc.getAttribute('aria-pressed')!=='true')));
+const tabs=[...document.querySelectorAll('.tab')];
+const go=(n,focus,scroll)=>{tabs.forEach((t,i)=>{const on=i===n-1;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;const p=document.getElementById('s'+(i+1));p.classList.toggle('on',on);p.hidden=!on});
+ if(focus)tabs[n-1].focus();history.replaceState(null,'','#'+n);
+ if(scroll){const r=document.querySelector('.tabs').getBoundingClientRect();if(r.top<0||r.top>innerHeight)document.querySelector('.tabs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>go(i+1));t.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();go((i+(k==='ArrowRight'?1:4))%5+1,true)}})});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go,false,true)));
+const h=+location.hash.slice(1);if(h>=1&&h<=5)go(h)})();
+</script>
+<script src="../lib/site.js"></script>
+</body></html>

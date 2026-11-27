@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>About · Taktikos</title><meta name="description" content="Scouting reports built on public data: a real problem at a real club, four players who could solve it, and a verdict.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/pages.css"><link rel="stylesheet" href="../lib/site.css">
+<style>
+.ab-hero{padding-bottom:clamp(34px,5vw,56px)}
+.desk{position:relative;background:radial-gradient(ellipse at 38% 28%,#76523a,#4f3526 62%,#3a2820);overflow:hidden;height:clamp(520px,46vw,600px)}
+.desk::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(94deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),repeating-linear-gradient(91deg,rgba(0,0,0,.05) 0 1px,transparent 1px 23px);pointer-events:none}
+.dk{position:relative;max-width:1180px;height:100%;margin:0 auto}
+.ob{position:absolute;left:var(--x);top:var(--y);transform:rotate(var(--r));border:0;padding:0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:8px;box-shadow:0 16px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.ob:hover{transform:rotate(var(--r)) translateY(-6px);box-shadow:0 26px 40px rgba(0,0,0,.4)}
+.ob[aria-pressed=true]{transform:rotate(0deg) translateY(-8px) scale(1.03);box-shadow:0 0 0 3px #e9d9b4,0 28px 44px rgba(0,0,0,.45);z-index:3}
+.ob:focus-visible{outline:3px solid #e9d9b4;outline-offset:4px}
+.ob .kk{display:block;margin-bottom:6px}
+.ob b{display:block;font:400 22px/1.15 'DM Serif Display',serif}
+.ob p{margin:6px 0 0;font-size:15px;line-height:1.5}
+.ob .tap{display:block;margin-top:10px;font:700 10px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.nb{width:310px;background:#f1e8d7;padding:24px 24px 26px 34px;background-image:linear-gradient(90deg,transparent 22px,rgba(154,59,46,.35) 22px 23px,transparent 23px),repeating-linear-gradient(transparent 0 27px,#d8cbb3 27px 28px)}
+.pc{width:320px;background:#1f4b37;color:#f1e8d7;padding:18px}
+.pc svg{display:block;width:100%;height:auto;margin-bottom:12px}
+.pin{position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e3a092,#9a3b2e);box-shadow:0 3px 4px rgba(0,0,0,.4)}
+.cd{width:200px;background:linear-gradient(155deg,#124c5c,#0b3a47 55%,#06232b);color:#f1e8d7;padding:16px;text-align:center;border:1px solid rgba(233,217,180,.4);border-radius:14px}
+.cd .kk{color:#e9d9b4;opacity:1}
+.cd svg{display:block;margin:8px auto}
+.st{width:250px;background:#e9d9b4;padding:18px 20px;border-radius:3px}
+.st2{background:#f1e8d7}
+.cup{position:absolute;pointer-events:none}
+.pen{position:absolute;pointer-events:none}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(calc(var(--r) - 8deg))}to{opacity:1;transform:rotate(var(--r))}}
+.ready .ob{animation:drop .7s cubic-bezier(.2,.8,.25,1.15) backwards;animation-delay:var(--d)}
+.dhint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:600 12px/1 Manrope,sans-serif;color:#f1e8d7;opacity:.6}
+.panel{background:var(--c);padding:clamp(36px,5vw,64px) 0 clamp(44px,6vw,72px)}
+.pn{display:none}.pn.on{display:block;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pn .kk{color:#3a2820}
+.pg2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.letter p{font-size:clamp(18px,1.9vw,20px);margin:0 0 16px;max-width:60ch}
+.letter p.dc::first-letter{float:left;font:400 64px/.85 'DM Serif Display',serif;color:#0b3a47;padding:6px 10px 0 0}
+.sig{display:flex;align-items:center;gap:14px;margin-top:8px}
+.sig svg path{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.6s ease .3s}
+.pn.on .sig svg path{stroke-dashoffset:0}
+.sig span{font:italic 400 18px/1 Newsreader,serif}
+.side{background:var(--t);border-radius:16px;padding:22px 24px}
+.tick{list-style:none;margin:0;padding:0;font:600 14px/1.5 Manrope,sans-serif}
+.tick li{padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--r)}
+.tick li::before{content:'✓';position:absolute;left:0;color:#1f4b37;font-weight:800}
+.tick.no li::before{content:'✕';color:#9a3b2e}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps li{counter-increment:s;background:var(--t);border-radius:16px;padding:20px 18px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0b3a47;color:#e9d9b4;font:400 18px/1 'DM Serif Display',serif;margin-bottom:12px}
+.steps b{display:block;font:400 20px/1.2 'DM Serif Display',serif;margin-bottom:6px}
+.steps p{margin:0;font-size:16px;line-height:1.5}
+.lk{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.read div{background:var(--t);border-radius:16px;padding:20px}
+.read b{display:block;font:400 34px/1 'DM Serif Display',serif;color:#0b3a47;margin-bottom:8px}
+.read p{margin:0;font-size:16px;line-height:1.5}
+.src{list-style:none;margin:0;padding:0}
+.src li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--r);font-size:17px}
+.src li span{font:600 13px/1.5 Manrope,sans-serif;opacity:.7;text-align:right}
+.big{font:italic 400 clamp(20px,2.4vw,26px)/1.45 Newsreader,serif;max-width:40ch;margin:0 0 18px}
+.stats{background:var(--P);color:var(--c);padding:clamp(28px,4vw,40px) 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.stats b{display:block;font:400 clamp(36px,5vw,54px)/1 'DM Serif Display',serif;color:var(--g)}
+.stats span{font:600 13px/1.5 Manrope,sans-serif;opacity:.8}
+@media (max-width:860px){
+ .dhint{display:none}
+ .desk{height:auto;padding:26px var(--gut) 50px}
+ .dk{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;align-items:start}
+ .ob{position:relative;left:auto;top:auto;width:auto!important}
+ .ob.nb,.ob.pc{grid-column:1/-1}
+ .cup,.pen{display:none}
+ .pg2,.steps,.read{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.ob p{font-size:14px}.st{padding:14px 14px}.ob b{font-size:19px}.stats .wrap{grid-template-columns:1fr 1fr 1fr}.stats span{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){.ready .ob{animation:none}.pn.on{animation:none}.sig svg path{transition:none;stroke-dashoffset:0}.ob{transition:none}}
+.tm{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tm li{display:flex;align-items:center;gap:12px}
+.tm i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0b3a47;color:#f1e8d7;font:400 20px/1 'DM Serif Display',serif;font-style:normal;flex:none}
+.tm li+li i{background:#3a2820}
+.tm span{font:600 12px/1.3 Manrope,sans-serif;opacity:.85}.tm b{display:block;font:400 19px/1.15 'DM Serif Display',serif}
+.tmn{font:italic 400 15px/1.45 Newsreader,serif;opacity:.75;margin:12px 0 0}
+.sig{flex-wrap:wrap}
+</style></head><body class="pp">
+<div class="nav"><b>Taktikos</b><span>Reports</span></div>
+<main>
+<section class="hero ab-hero"><div class="wrap"><div class="lb">About</div><h1>The Desk <i>Behind the Reports</i></h1><p class="sf">Tap anything on the desk to find out how the site works.</p></div></section>
+<section class="desk" aria-label="The desk"><div class="dk" id="dk">
+ <svg class="cup" style="right:4%;bottom:6%" width="150" height="150" viewBox="0 0 150 150" aria-hidden="true"><circle cx="70" cy="76" r="62" fill="rgba(0,0,0,.18)"/><circle cx="66" cy="70" r="58" fill="#f1e8d7"/><circle cx="66" cy="70" r="44" fill="#3a2820"/><circle cx="66" cy="70" r="44" fill="none" stroke="#c8925a" stroke-width="5" opacity=".7"/><ellipse cx="54" cy="58" rx="14" ry="8" fill="#c8925a" opacity=".35"/><path d="M122 62h14a10 10 0 0 1 0 20h-14" fill="none" stroke="#f1e8d7" stroke-width="9"/></svg>
+ <svg class="pen" style="left:47%;bottom:10%;transform:rotate(-24deg)" width="210" height="16" viewBox="0 0 210 16" aria-hidden="true"><rect x="0" y="3" width="180" height="10" rx="5" fill="#0b3a47"/><path d="M180 3l26 5-26 5z" fill="#e9d9b4"/><rect x="18" y="3" width="6" height="10" fill="#e9d9b4"/></svg>
+ <button class="ob nb" style="--x:5%;--y:9%;--r:-4deg;--d:.05s" data-p="who" aria-pressed="true"><span class="kk">Notebook</span><b>Who Makes This</b><p>Two football fans who study economics, and a school project that kept going.</p><span class="tap">Tap to read</span></button>
+ <button class="ob pc" style="--x:37%;--y:6%;--r:3deg;--d:.18s" data-p="how"><span class="pin"></span><svg viewBox="0 0 300 170" width="300" height="170" aria-hidden="true"><rect x="6" y="6" width="288" height="158" fill="none" stroke="rgba(241,232,215,.6)" stroke-width="1.5" rx="3"/><line x1="150.0" y1="6" x2="150.0" y2="164" stroke="rgba(241,232,215,.6)" stroke-width="1.5"/><circle cx="150.0" cy="85.0" r="20.54" fill="none" stroke="rgba(241,232,215,.6)" stroke-width="1.5"/><rect x="6" y="37.6" width="46.08" height="94.8" fill="none" stroke="rgba(241,232,215,.6)" stroke-width="1.5"/><rect x="6" y="61.3" width="15.84" height="47.4" fill="none" stroke="rgba(241,232,215,.6)" stroke-width="1.5"/><rect x="247.92000000000002" y="37.6" width="46.08" height="94.8" fill="none" stroke="rgba(241,232,215,.6)" stroke-width="1.5"/><rect x="278.16" y="61.3" width="15.84" height="47.4" fill="none" stroke="rgba(241,232,215,.6)" stroke-width="1.5"/></svg><b>How a Report Works</b><span class="tap" style="opacity:.7">Tap to read</span></button>
+ <button class="ob cd" style="--x:73%;--y:11%;--r:-2deg;--d:.3s" data-p="card"><span class="kk">Scout card</span><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><path d="M52.0,52.0 L52.0,4.0 A48.0,48.0 0 0 1 84.2,16.4 Z" fill="rgba(241,232,215,.12)"/><path d="M52.0,52.0 L52.0,12.6 A39.4,39.4 0 0 1 78.4,22.8 Z" fill="#e9d9b4"/><path d="M52.0,52.0 L85.9,18.1 A48.0,48.0 0 0 1 99.9,49.6 Z" fill="rgba(241,232,215,.12)"/><path d="M52.0,52.0 L73.7,30.3 A30.7,30.7 0 0 1 82.7,50.5 Z" fill="#e9d9b4"/><path d="M52.0,52.0 L100.0,52.0 A48.0,48.0 0 0 1 87.6,84.2 Z" fill="rgba(241,232,215,.12)"/><path d="M52.0,52.0 L95.7,52.0 A43.7,43.7 0 0 1 84.4,81.3 Z" fill="#e9d9b4"/><path d="M52.0,52.0 L85.9,85.9 A48.0,48.0 0 0 1 54.4,99.9 Z" fill="rgba(241,232,215,.12)"/><path d="M52.0,52.0 L71.7,71.7 A27.8,27.8 0 0 1 53.4,79.8 Z" fill="#e9d9b4"/><path d="M52.0,52.0 L52.0,100.0 A48.0,48.0 0 0 1 19.8,87.6 Z" fill="rgba(241,232,215,.12)"/><path d="M52.0,52.0 L52.0,89.0 A37.0,37.0 0 0 1 27.2,79.4 Z" fill="#e9d9b4"/><path d="M52.0,52.0 L18.1,85.9 A48.0,48.0 0 0 1 4.1,54.4 Z" fill="rgba(241,232,215,.12)"/><path d="M52.0,52.0 L28.2,75.8 A33.6,33.6 0 0 1 18.4,53.7 Z" fill="#e9d9b4"/><path d="M52.0,52.0 L4.0,52.0 A48.0,48.0 0 0 1 16.4,19.8 Z" fill="rgba(241,232,215,.12)"/><path d="M52.0,52.0 L9.8,52.0 A42.2,42.2 0 0 1 20.7,23.7 Z" fill="#e9d9b4"/><path d="M52.0,52.0 L18.1,18.1 A48.0,48.0 0 0 1 49.6,4.1 Z" fill="rgba(241,232,215,.12)"/><path d="M52.0,52.0 L31.3,31.3 A29.3,29.3 0 0 1 50.5,22.8 Z" fill="#e9d9b4"/></svg><b>Fit 87</b><span class="tap" style="opacity:.7">How to read it</span></button>
+ <button class="ob st" style="--x:11%;--y:62%;--r:2deg;--d:.42s" data-p="credits"><span class="kk">Credits</span><p>API-Football · Understat · Transfermarkt</p></button>
+ <button class="ob st st2" style="--x:68%;--y:60%;--r:-3deg;--d:.54s" data-p="contact"><span class="kk">Contact</span><p>Tips, corrections and players we've missed.</p></button>
+ <span class="dhint" aria-hidden="true">Tap an object to open it</span>
+</div></section>
+<section class="panel" id="panel" aria-live="polite"><div class="wrap">
+ <div class="pn on" id="p-who"><div class="kk">Notebook</div><div class="pg2"><div class="letter"><h2>Why We Built <i style="color:#0b3a47">Taktikos</i></h2>
+  <p class="dc">Taktikos is run by Kinan and Remy, two economics students based in Switzerland. It started as a school project to apply what we study in Higher Level Economics to football.</p>
+  <p>The transfer market is a market like any other. Players have a price, clubs have budgets, and some players are worth more than they cost. We use public data to find them and explain why.</p>
+  <p>Every report shows its working, so you can check our calls.</p>
+  <div class="sig"><svg width="190" height="54" viewBox="0 0 190 54" aria-hidden="true"><path d="M6 38c18-30 24-30 22-8s10 10 18-6 6 22 18 10 14-20 26-6 10 14 24 2 16-12 28-2 14 4 40-8" fill="none" stroke="#0b3a47" stroke-width="2.2" stroke-linecap="round"/></svg><svg width="150" height="54" viewBox="0 0 150 54" aria-hidden="true"><path d="M8 40c6-26 14-30 14-10s8 6 16-8 4 20 14 8 10-14 20-2 8 10 18 0 12-8 22-2 10 2 30-6" fill="none" stroke="#0b3a47" stroke-width="2.2" stroke-linecap="round"/></svg><span>Kinan and Remy, founders</span></div></div>
+  <aside class="side"><div class="kk">The Team</div><ul class="tm"><li><i>K</i><span><b>Kinan</b>Co-founder</span></li><li><i>R</i><span><b>Remy</b>Co-founder</span></li></ul><p class="tmn">Started as a school project. Still run by the two of us.</p><div class="kk" style="margin-top:24px">What It Is</div><ul class="tick"><li>Scouting reports built on public data</li><li>A tool to build your own shortlist</li><li>A game where you back players early</li></ul><div class="kk" style="margin-top:24px">What It Isn't</div><ul class="tick no"><li>Insider transfer news</li><li>Betting tips</li><li>A paid service</li></ul></aside></div></div>
+ <div class="pn" id="p-how"><div class="kk">The pinned pitch</div><h2>How a Report <i style="color:#0b3a47">Works</i></h2><p class="big">Every report follows the same four steps, so you can check each one.</p>
+  <ol class="steps"><li><b>A Real Problem</b><p>A club with a gap in its squad, and the reason it matters this season.</p></li><li><b>A Role</b><p>The gap becomes one of sixteen role templates, each with its own weights.</p></li><li><b>A Ranking</b><p>Thousands of players are ranked for that role, adjusted for league strength.</p></li><li><b>Four Picks</b><p>Four players make the cut, from safe to bold, and the report makes a call.</p></li></ol>
+  <div class="lk"><a class="btn" href="../reports/arsenal-winger/">Read a report</a><a class="btn ol" href="../method/">See the full method</a></div></div>
+ <div class="pn" id="p-card"><div class="kk">Scout card</div><h2>How to Read <i style="color:#0b3a47">a Scout Card</i></h2><p class="big">Every player on the site gets the same card, front and back.</p>
+  <div class="read"><div><b>Fit</b><p>How well a player suits the role, out of 100. It weights the stats that matter to that role and adjusts for the strength of his league.</p></div><div><b>Wedges</b><p>Each slice is one stat, ranked against players in his league. A full slice is the top of the league; a short one is near the bottom.</p></div><div><b>Value</b><p>Our model's estimate of what he should cost, next to his market value. A big gap is where the bargains are.</p></div></div>
+  <div class="lk"><a class="btn" href="../build/">Build your own shortlist</a></div></div>
+ <div class="pn" id="p-credits"><div class="kk">Credits</div><h2>Where the <i style="color:#0b3a47">Data Comes From</i></h2><p class="big">Everything on the site is built from public data.</p>
+  <ul class="src"><li>API-Football<span>Season stats for every league</span></li><li>Understat<span>Expected goals for the big five leagues</span></li><li>Transfermarkt<span>Market values, updated monthly</span></li><li>Our own model<span>Fit scores and value estimates</span></li></ul></div>
+ <div class="pn" id="p-contact"><div class="kk">Contact</div><h2>Tell Us <i style="color:#0b3a47">What We Missed</i></h2><p class="big">Spotted a player who should be on a list, or a number that looks wrong? We read everything.</p>
+  <p style="font:600 14px/1.6 Manrope,sans-serif;opacity:.75">Contact details are coming soon.</p></div>
+</div></section>
+<section class="stats"><div class="wrap"><div><b>2,410</b><span>Players ranked this season</span></div><div><b>16</b><span>Role templates</span></div><div><b>4</b><span>Picks in every report</span></div></div></section>
+</main>
+<div class="foot"><span>Data: API-Football, Understat. Market values: Transfermarkt.</span><span>Taktikos</span></div>
+<script>
+(()=>{const dk=document.getElementById('dk'),obs=[...dk.querySelectorAll('.ob')],small=()=>matchMedia('(max-width:860px)').matches;
+requestAnimationFrame(()=>dk.classList.add('ready'));
+const show=(id,scroll)=>{obs.forEach(o=>o.setAttribute('aria-pressed',String(o.dataset.p===id)));document.querySelectorAll('.pn').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+ if(scroll){const p=document.getElementById('panel'),r=p.getBoundingClientRect();if(r.top>innerHeight*.6||small())p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}};
+obs.forEach(o=>o.addEventListener('click',()=>{show(o.dataset.p,true);history.replaceState(null,'','#'+o.dataset.p)}));
+const h=location.hash.slice(1);if(obs.some(o=>o.dataset.p===h))show(h,false)})();
+</script>
+<script src="../lib/site.js"></script>
+</body></html>

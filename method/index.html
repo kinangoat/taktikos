@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Method · Taktikos</title><meta name="description" content="Scouting reports built on public data: a real problem at a real club, four players who could solve it, and a verdict.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/pages.css"><link rel="stylesheet" href="../lib/site.css">
+<style>
+.pipe{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(30px,4vw,50px)}
+.track{position:absolute;left:calc(var(--gut) + 27.5px);top:29px;bottom:calc(clamp(36px,5vw,60px) + 29px);width:3px;background:var(--r);border-radius:3px}
+.track u{position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:var(--P);border-radius:3px}
+.track i{position:absolute;left:50%;top:var(--p,0%);width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 5px rgba(233,217,180,.35),0 0 0 2px var(--P) inset}
+.pipe .wrap{position:relative}
+.st{display:grid;grid-template-columns:58px minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;padding:0 0 clamp(36px,5vw,60px)}
+.n{position:relative;z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--c);border:2px solid var(--r);font:400 26px/1 'DM Serif Display',serif;color:var(--r);transition:background .4s,color .4s,border-color .4s}
+.st.lit .n{background:var(--P);border-color:var(--P);color:var(--g)}
+.st h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 8px;transition:color .4s;color:#9b917e}
+.st.lit h2{color:var(--k)}
+.st p{margin:0;font-size:clamp(17px,1.8vw,19px);max-width:46ch}
+.dg{align-self:center;background:var(--t);border-radius:18px;padding:22px;min-height:120px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;opacity:.55;transform:translateX(12px);transition:opacity .6s,transform .6s}
+.st.lit .dg{opacity:1;transform:none}
+.chip2{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;background:var(--c);border:1px solid var(--r);font:700 12.5px/1 Manrope,sans-serif}
+.eq{font:400 clamp(22px,2.6vw,30px)/1.2 'DM Serif Display',serif;color:var(--P);text-align:center}
+.eq small{display:block;font:600 12px/1.5 Manrope,sans-serif;color:var(--k);opacity:.65;margin-top:6px}
+.bar{width:100%;max-width:280px}
+.bar div{display:grid;grid-template-columns:80px minmax(0,1fr) 30px;gap:10px;align-items:center;font:600 12.5px/1 Manrope,sans-serif;padding:6px 0}
+.bar i{height:10px;border-radius:9px;background:var(--r);overflow:hidden;display:block}.bar u{display:block;height:100%;background:var(--P);border-radius:9px}
+.bar b{font:400 18px/1 'DM Serif Display',serif;text-align:right}
+.outro{background:var(--P);color:var(--c);padding:clamp(40px,6vw,70px) 0}
+.outro .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,50px);align-items:center}
+.outro h2{margin:0 0 10px}.outro p{margin:0;font-size:18px;max-width:52ch}
+.outro .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start}
+.honest{max-width:1180px;margin:0 auto;padding:0 var(--gut) clamp(44px,6vw,72px)}
+.honest ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.honest li{background:var(--t);border-radius:16px;padding:20px;font-size:16.5px;line-height:1.5}
+.honest b{display:block;font:400 20px/1.2 'DM Serif Display',serif;margin-bottom:6px}
+@media (max-width:820px){
+ .st{grid-template-columns:58px minmax(0,1fr)}.dg{grid-column:2;transform:none}
+ .honest ul,.outro .wrap{grid-template-columns:1fr}
+}
+@media (max-width:480px){.st{grid-template-columns:44px minmax(0,1fr);gap:16px}.n{width:44px;height:44px;font-size:20px}.track{left:calc(var(--gut) + 20.5px);top:22px;bottom:calc(clamp(36px,5vw,60px) + 22px)}.dg{padding:16px}}
+@media (prefers-reduced-motion:reduce){.n,.st h2,.dg{transition:none}.dg{transform:none}}
+</style></head><body class="pp">
+<div class="nav"><b>Taktikos</b><span>Reports</span></div>
+<main>
+<section class="hero"><div class="wrap"><div class="lb">Method</div><h1>From Data <i>to a Verdict</i></h1><p class="sf">How every number on this site is made, in six steps. Nothing is hidden, so you can check any of it.</p></div></section>
+<section class="pipe" id="pipe"><div class="wrap"><div class="track" id="track" aria-hidden="true"><u></u><i></i></div>
+ <div class="st"><span class="n">1</span><div><h2>Collect</h2><p>Season stats for every player with at least 900 minutes, from API-Football. Expected goals for the big five leagues, from Understat. Market values from Transfermarkt.</p></div><div class="dg"><span class="chip2">API-Football</span><span class="chip2">Understat</span><span class="chip2">Transfermarkt</span></div></div>
+ <div class="st"><span class="n">2</span><div><h2>Per 90</h2><p>Every count becomes a rate per 90 minutes, so a substitute and a starter compare fairly.</p></div><div class="dg"><div class="eq">12 ÷ 1,840 × 90 = 0.59<small>12 shots in 1,840 minutes is 0.59 shots per 90</small></div></div></div>
+ <div class="st"><span class="n">3</span><div><h2>Percentiles</h2><p>Each rate is ranked within its own league, from 0 to 100. A 90 means he beats nine in ten players there.</p></div><div class="dg"><div class="bar"><div><span>Shots</span><i><u style="width:86%"></u></i><b>86</b></div><div><span>Dribbles</span><i><u style="width:72%"></u></i><b>72</b></div><div><span>Aerials</span><i><u style="width:31%"></u></i><b>31</b></div></div></div></div>
+ <div class="st"><span class="n">4</span><div><h2>Role Weights</h2><p>Each of the sixteen roles weights the stats that matter to it. An inverted winger cares about dribbles and chances; a target man cares about headers. The weights always add up to 100.</p></div><div class="dg"><span class="chip2">Dribbles 22</span><span class="chip2">Key passes 20</span><span class="chip2">Assists 18</span><span class="chip2">+5 more</span></div></div>
+ <div class="st"><span class="n">5</span><div><h2>Fit</h2><p>Weights times percentiles gives a score out of 100, then we adjust it for the strength of the league, so a 90 in Austria is not the same as a 90 in England.</p></div><div class="dg"><div class="eq">85.7 × 0.95 = Fit 81<small>Weighted score × league strength</small></div></div></div>
+ <div class="st"><span class="n">6</span><div><h2>Value</h2><p>Our own model estimates what a player should cost from his age, his quality and his league. When our value is well above his market value, he goes on the list.</p></div><div class="dg"><div class="eq">€24m vs €14m<small>Our value next to his market value</small></div></div></div>
+</div></section>
+<section class="honest"><h2>What It <i style="color:var(--P)">Can't Do</i></h2><ul><li><b>See everything</b>Public data misses a lot: injuries, attitude, how a player trains. The numbers start the search; they don't finish it.</li><li><b>Compare every league</b>League strength is an estimate. A move between very different leagues is always a risk.</li><li><b>Predict the price</b>Our value is what a player should cost on his numbers, not what a club will pay.</li></ul></section>
+<section class="outro"><div class="wrap"><div><h2>Try the <i>Method Yourself</i></h2><p>Build your own shortlist with the same roles, weights and fit scores, or read how it works in a real report.</p></div><div class="btns"><a class="btn gd" href="../build/">Build Your Own</a><a class="btn ol" href="../reports/arsenal-winger/">Read a report</a></div></div></section>
+</main>
+<div class="foot"><span>Data: API-Football, Understat. Market values: Transfermarkt. Sample numbers.</span><span>Taktikos</span></div>
+<script>
+(()=>{const pipe=document.getElementById('pipe'),tr=document.getElementById('track'),sts=[...pipe.querySelectorAll('.st')],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const up=()=>{const r=tr.getBoundingClientRect(),y=innerHeight*.55,p=Math.max(0,Math.min(1,(y-r.top)/r.height));tr.style.setProperty('--p',(p*100).toFixed(2)+'%');
+ sts.forEach(s=>{const n=s.querySelector('.n').getBoundingClientRect();s.classList.toggle('lit',RM||n.top+n.height/2<=y)})};
+let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;up()})},{passive:true});addEventListener('resize',up);up()})();
+</script>
+<script src="../lib/site.js"></script>
+</body></html>

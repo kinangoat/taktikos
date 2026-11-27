@@ -1,0 +1,9 @@
+/* live site: hide the design-review wrapper around the page */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{background:#f1e8d7!important}
+body{margin:0}
+.band{padding:0!important}
+.band>.wrap{max-width:none!important;padding:0!important;margin:0!important}
+.band>.wrap>:not(.scroll){display:none!important}
+.scroll{border-radius:0!important}
+.pg{border-radius:0!important}

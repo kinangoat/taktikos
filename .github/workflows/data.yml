@@ -1,0 +1,41 @@
+name: Update player data
+
+on:
+  schedule:
+    - cron: '17 4 * * *'   # every day at 04:17 UTC; pages refresh weekly, the rest is the first full load
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: 'Most API requests to use in this run'
+        default: '90'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: player-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch stats from API-Football
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          BUDGET: ${{ github.event.inputs.budget || '90' }}
+        run: python scripts/fetch.py
+      - name: Build the site's player file
+        run: python scripts/build_players.py
+      - name: Save
+        run: |
+          git config user.name "Taktikos data"
+          git config user.email "taktikos@users.noreply.github.com"
+          git add data lib/players-real.js 2>/dev/null || git add data
+          git diff --cached --quiet || git commit -m "Player data: $(date -u +%Y-%m-%d)"
+          git push

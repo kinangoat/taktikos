@@ -27,7 +27,7 @@ jobs:
           python-version: '3.12'
       - name: Fetch stats from API-Football
         env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY || secrets.API_FOOTBALL_KE }}
           BUDGET: ${{ github.event.inputs.budget || '90' }}
         run: python scripts/fetch.py
       - name: Build the site's player file

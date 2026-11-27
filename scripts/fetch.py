@@ -94,31 +94,49 @@ def main():
         state['season'] = season
         log('using season', season)
 
-    leagues = state.setdefault('leagues', {})
+    # The free plan only serves pages 1 to 3 of any query, so go club by club:
+    # each club's squad fits in two or three pages.
+    teams = state.setdefault('teams', {})
     for lid in LEAGUES:
-        L = leagues.setdefault(str(lid), {'pages': None, 'got': {}})
-        page = 1
-        while True:
-            if used >= budget:
-                break
-            total = L['pages']
-            if total and page > total:
-                break
-            got = L['got'].get(str(page))
-            if got and (now() - datetime.datetime.fromisoformat(got)).days < REFRESH_DAYS:
+        if str(lid) in teams or used >= budget:
+            continue
+        body = call('/teams', league=lid, season=season)
+        err = errors(body)
+        if err:
+            log(LEAGUES[lid], 'teams error', err)
+            continue
+        teams[str(lid)] = [{'id': t['team']['id'], 'name': t['team']['name']} for t in body.get('response') or []]
+        log(LEAGUES[lid], len(teams[str(lid)]), 'clubs')
+
+    got = state.setdefault('got', {})
+    for lid in LEAGUES:
+        for t in teams.get(str(lid), []):
+            page = 1
+            while used < budget:
+                k = f"{t['id']}_{page}"
+                rec = got.get(k)
+                if rec and rec.get('pages') and page > min(rec['pages'], 3):
+                    break
+                if rec and (now() - datetime.datetime.fromisoformat(rec['at'])).days < REFRESH_DAYS:
+                    if page >= min(rec.get('pages') or 1, 3):
+                        break
+                    page += 1
+                    continue
+                body = call('/players', team=t['id'], season=season, page=page)
+                err = errors(body)
+                if err:
+                    log(t['name'], 'page', page, 'error', err)
+                    break
+                pages = body['paging']['total']
+                json.dump(body, open(os.path.join(RAW, f'{lid}_{season}_t{t["id"]}_{page}.json'), 'w'))
+                got[k] = {'at': now().isoformat(), 'pages': pages}
+                if page >= min(pages, 3):
+                    break
                 page += 1
-                continue
-            body = call('/players', league=lid, season=season, page=page)
-            err = errors(body)
-            if err:
-                log(LEAGUES[lid], 'page', page, 'error', err)
-                break
-            L['pages'] = body['paging']['total']
-            json.dump(body, open(os.path.join(RAW, f'{lid}_{season}_{page}.json'), 'w'))
-            L['got'][str(page)] = now().isoformat()
-            page += 1
-        done = sum(1 for p in range(1, (L['pages'] or 0) + 1) if str(p) in L['got'])
-        log(LEAGUES[lid], f'{done}/{L["pages"]} pages')
+    total_clubs = sum(len(v) for v in teams.values())
+    done_clubs = sum(1 for v in teams.values() for t in v if f"{t['id']}_1" in got)
+    log(f'clubs fetched {done_clubs}/{total_clubs}')
+    state['progress'] = {'clubs': total_clubs, 'clubs_done': done_clubs}
 
     state['last_run'] = now().isoformat()
     state['requests_used_last_run'] = used

@@ -1,19 +1,27 @@
 """Turn the raw API-Football pages into the player file the site reads.
 
-Keeps attackers and midfielders with at least 900 league minutes, works out per-90
-rates, then ranks each rate within the player's own league (0 to 100).
+Keeps outfield players (attackers, midfielders, defenders) with at least 900 league
+minutes, works out per-90 rates, then ranks each rate against players in the same
+league and position (1 to 99). Goalkeepers come later.
 Writes data/players.json and lib/players-real.js (window.TKR).
 """
 import glob, json, os, datetime
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 RAW = os.path.join(ROOT, 'data', 'raw')
-LEAGUES = {39: 'Premier League', 140: 'La Liga', 135: 'Serie A', 78: 'Bundesliga', 61: 'Ligue 1'}
+LEAGUES = {l['id']: l['name'] for l in json.load(open(os.path.join(ROOT, 'data', 'leagues.json')))['leagues']}
 MIN_MINUTES = 900
 
 # The ten stats the site uses, in the site's order.
+# The first ten keep the slots of the site's original ten, so the attacker role weights
+# still line up. API-Football's pass accuracy is missing for most players and "dribbled
+# past" for all of them, so neither is used.
 METRICS = ['Goals', 'Shots', 'Key passes', 'Assists', 'Dribbles', 'Fouls drawn',
-           'Pass acc.', 'Duels won', 'Duel win %', 'Tackles']
+           'Passes', 'Duels won', 'Duel win %', 'Tackles', 'Interceptions', 'Blocks',
+           'Discipline']
+# For these, a lower raw number is better (fouls and cards per 90).
+LOWER_IS_BETTER = {METRICS.index('Discipline')}
+POSITIONS = ('Attacker', 'Midfielder', 'Defender')
 
 
 def n(x):
@@ -34,10 +42,13 @@ def rates(s):
         p90(s['goals']['assists']),
         p90(s['dribbles']['success']),
         p90(s['fouls']['drawn']),
-        n(s['passes']['accuracy']),
+        p90(s['passes']['total']),
         p90(duels_w),
         (duels_w / duels_t * 100) if duels_t >= 30 else None,
-        p90(n(s['tackles']['total']) + n(s['tackles']['interceptions'])),
+        p90(s['tackles']['total']),
+        p90(s['tackles']['interceptions']),
+        p90(s['tackles']['blocks']),
+        p90(n(s['fouls']['committed']) + 3 * n(s['cards']['yellow']) + 3 * n(s['cards']['yellowred']) + 6 * n(s['cards']['red'])),
     ]
 
 
@@ -64,7 +75,7 @@ def main():
                     continue
                 pos = s['games'].get('position')
                 mins = n(s['games']['minutes'])
-                if pos not in ('Attacker', 'Midfielder') or mins < MIN_MINUTES:
+                if pos not in POSITIONS or mins < MIN_MINUTES:
                     continue
                 key = (pl['id'], lid)
                 old = players.get(key)
@@ -79,9 +90,9 @@ def main():
                     'raw': rates(s),
                 }
     rows = list(players.values())
-    # percentile of each rate within the player's league
-    for lg in set(r['lg'] for r in rows):
-        group = [r for r in rows if r['lg'] == lg]
+    # percentile of each rate within the player's league and position
+    for lg, pos in set((r['lg'], r['pos']) for r in rows):
+        group = [r for r in rows if r['lg'] == lg and r['pos'] == pos]
         for k in range(len(METRICS)):
             vals = sorted(r['raw'][k] for r in group if r['raw'][k] is not None)
             for r in group:
@@ -91,7 +102,10 @@ def main():
                     continue
                 below = sum(1 for x in vals if x < v)
                 equal = sum(1 for x in vals if x == v)
-                r.setdefault('p', [None] * len(METRICS))[k] = max(1, min(99, round((below + equal / 2) / len(vals) * 100)))
+                pct = (below + equal / 2) / len(vals) * 100
+                if k in LOWER_IS_BETTER:
+                    pct = 100 - pct
+                r.setdefault('p', [None] * len(METRICS))[k] = max(1, min(99, round(pct)))
     for r in rows:
         r['raw'] = [round(x, 3) if x is not None else None for x in r['raw']]
     rows.sort(key=lambda r: (r['lg'], r['n']))
@@ -100,7 +114,9 @@ def main():
         'season': (json.load(open(os.path.join(ROOT, 'data', 'state.json'))).get('season')
                    if os.path.exists(os.path.join(ROOT, 'data', 'state.json')) else None),
         'metrics': METRICS, 'min_minutes': MIN_MINUTES,
-        'count': len(rows), 'by_league': {lg: sum(1 for r in rows if r['lg'] == lg) for lg in LEAGUES.values()},
+        'count': len(rows),
+        'by_league': {lg: c for lg in LEAGUES.values() if (c := sum(1 for r in rows if r['lg'] == lg))},
+        'by_position': {p: sum(1 for r in rows if r['pos'] == p) for p in POSITIONS},
         'players': rows,
     }
     os.makedirs(os.path.join(ROOT, 'lib'), exist_ok=True)

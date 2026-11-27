@@ -8,7 +8,8 @@ import json, os, re, sys, time, datetime, urllib.request, urllib.error
 
 KEY = os.environ.get('API_FOOTBALL_KEY', '').strip()
 BASE = 'https://v3.football.api-sports.io'
-LEAGUES = {39: 'Premier League', 140: 'La Liga', 135: 'Serie A', 78: 'Bundesliga', 61: 'Ligue 1'}
+# The league list lives in data/leagues.json so adding one is a one-line change.
+LEAGUES = {l['id']: l['name'] for l in json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'leagues.json')))['leagues'] if l.get('on')}
 BUDGET = int(os.environ.get('BUDGET', '90'))
 REFRESH_DAYS = 6
 GAP = 6.5  # seconds between calls, to stay under the free plan's per-minute limit

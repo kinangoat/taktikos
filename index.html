@@ -199,7 +199,7 @@ body{background:#0b3a47;color:#f1e8d7;-webkit-font-smoothing:antialiased}
 <link rel="stylesheet" href="lib/site.css">
 </head>
 <body>
-<div id="ld"><div class="in"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7.2l4.3 3.1-1.6 5h-5.4l-1.6-5z" fill="currentColor"/><path d="M12 7.2V1.6M16.3 10.3l5.3-1.7M14.7 15.3l3.3 4.5M9.3 15.3L6 19.8M7.7 10.3L2.4 8.6" stroke="currentColor" stroke-width="1.2"/></svg> Taktikos</b><div class="row2"><span>Loading this week's reports</span><span class="n">0</span></div><div class="bar"><i></i></div></div></div>
+<script>setTimeout(function(){var l=document.getElementById("ld");if(l)l.remove()},7000)</script><div id="ld"><div class="in"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7.2l4.3 3.1-1.6 5h-5.4l-1.6-5z" fill="currentColor"/><path d="M12 7.2V1.6M16.3 10.3l5.3-1.7M14.7 15.3l3.3 4.5M9.3 15.3L6 19.8M7.7 10.3L2.4 8.6" stroke="currentColor" stroke-width="1.2"/></svg> Taktikos</b><div class="row2"><span>Loading this week's reports</span><span class="n">0</span></div><div class="bar"><i></i></div></div></div>
 <section id="hero">
 <div class="grid" aria-hidden="true"></div>
 <header class="top"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7.2l4.3 3.1-1.6 5h-5.4l-1.6-5z" fill="currentColor"/><path d="M12 7.2V1.6M16.3 10.3l5.3-1.7M14.7 15.3l3.3 4.5M9.3 15.3L6 19.8M7.7 10.3L2.4 8.6" stroke="currentColor" stroke-width="1.2"/></svg> Taktikos</b><nav><a href="#">Reports</a><a href="#">Build Your Own</a><a href="#">Method</a><a href="#">About</a></nav></header>
@@ -503,8 +503,10 @@ function lensHero(){
   /* crosshair at the lens centre */
   g.strokeStyle='rgba(241,232,215,.4)';g.lineWidth=1;g.beginPath();g.moveTo(L.x-8,L.y);g.lineTo(L.x+8,L.y);g.moveTo(L.x,L.y-8);g.lineTo(L.x,L.y+8);g.stroke()});}
 
-({1:ballHero,2:pitchHero,3:cardHero,4:lensHero})[H]();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(boot);else boot();
+try{({1:ballHero,2:pitchHero,3:cardHero,4:lensHero})[H]()}catch(e){const g=document.getElementById('gl');if(g)g.remove();document.documentElement.classList.add('nogl')}
+let booted=false;const boot1=()=>{if(booted)return;booted=true;boot()};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(boot1);else boot1();
+setTimeout(boot1,3000);
 
 }
 </script>

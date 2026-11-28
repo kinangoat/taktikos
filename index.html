@@ -196,7 +196,7 @@ body{background:#0b3a47;color:#f1e8d7;-webkit-font-smoothing:antialiased}
 
 #hero.h2 #gl{z-index:3}@media (max-width:1200px){#hero.h2::after{background:linear-gradient(90deg,rgba(6,30,37,.95) 0%,rgba(6,30,37,.84) 38%,rgba(6,30,37,.4) 58%,transparent 74%),linear-gradient(0deg,rgba(6,30,37,.75),transparent 42%)}}#hero.h2 .vis,#hero.h4 .vis{pointer-events:none}
 </style>
-<link rel="stylesheet" href="lib/site.css?v=202611272354">
+<link rel="stylesheet" href="lib/site.css?v=202611280011">
 </head>
 <body>
 <script>setTimeout(function(){var l=document.getElementById("ld");if(l)l.remove()},7000)</script><div id="ld"><div class="in"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7.2l4.3 3.1-1.6 5h-5.4l-1.6-5z" fill="currentColor"/><path d="M12 7.2V1.6M16.3 10.3l5.3-1.7M14.7 15.3l3.3 4.5M9.3 15.3L6 19.8M7.7 10.3L2.4 8.6" stroke="currentColor" stroke-width="1.2"/></svg> Taktikos</b><div class="row2"><span>Loading this week's reports</span><span class="n">0</span></div><div class="bar"><i></i></div></div></div>
@@ -212,7 +212,7 @@ body{background:#0b3a47;color:#f1e8d7;-webkit-font-smoothing:antialiased}
 </section>
 <section id="board"><div class="hm" id="hm"></div></section>
 
-<script src="lib/gsap.min.js?v=202611272354"></script><script src="lib/ScrollTrigger.min.js?v=202611272354"></script><script src="lib/three.min.js?v=202611272354"></script><script src="lib/RoomEnvironment.js?v=202611272354"></script>
+<script src="lib/gsap.min.js?v=202611280011"></script><script src="lib/ScrollTrigger.min.js?v=202611280011"></script><script src="lib/three.min.js?v=202611280011"></script><script src="lib/RoomEnvironment.js?v=202611280011"></script>
 <script>
 {
 const pitch=(x=0,y=0)=>`<g transform="translate(${x} ${y})"><rect class="pl" x="0" y="0" width="105" height="68"/><line class="pl" x1="52.5" y1="0" x2="52.5" y2="68"/><circle class="pl" cx="52.5" cy="34" r="9.15"/><circle cx="52.5" cy="34" r=".45" fill="currentColor"/>
@@ -246,7 +246,7 @@ const o1=()=>`<div class="o1"><div class="sec"><div class="sh"><h3>How a Report 
 <div class="step">${icon('four')}<h4>Four Players</h4><p>The model ranks every player against the role, adjusted for league strength. Four make the cut.</p></div>
 <div class="step">${icon('verd')}<h4>One Verdict</h4><p>A long written case for one of them: why him, whose minutes he takes, and the risks.</p></div></div></div>
 <div class="sec alt"><div class="sh"><h3>Latest Reports</h3><a href="#">All reports</a></div><div class="reps">
-${[['Report no. 1','Solving Arsenal\u2019s Winger Problem','A left-footed creator for the right side, under €60m.',80,57,'#db0007','#f1e8d7','AFC','Arsenal'],['Report no. 2','The Forward to Take Dortmund to the Next\u00a0Level','Sample report.',86,34,'#fde100','#1c1a17','BVB','Borussia Dortmund'],['Report no. 3','Finding Inter\u2019s Next Creative\u00a010','Sample report.',72,34,'#0a5ea8','#f1e8d7','IM','Inter']].map(r=>`<div class="rc" style="--cc:${r[5]};--ca:${r[6]}">${mini(r[3],r[4],r[5],r[6])}<div class="t"><div class="cl">${badge(r[5],r[6],r[7])}<div><span class="lab">${r[0]}</span><span class="cn">${r[8]}</span></div></div><h4>${r[1]}</h4><p>${r[2]}</p></div></div>`).join('')}</div></div>${foot}</div>`;
+${[['Report no. 1','Solving Arsenal\u2019s Winger Problem','A left-footed creator for the right side, under €60m.',80,57,'#db0007','#f1e8d7','AFC','Arsenal'],['Report no. 2','Finding Barcelona\u2019s Long-Term No.\u00a09','A young striker to take over from Jesus, inside a €60m budget.',86,34,'#a50044','#edbb00','FCB','Barcelona'],['Report no. 3','Fixing Man Utd\u2019s Centre-Back Problem','One centre back who plays every week, under €65m.',22,27,'#da291c','#fbe122','MU','Manchester United']].map(r=>`<div class="rc" style="--cc:${r[5]};--ca:${r[6]}">${mini(r[3],r[4],r[5],r[6])}<div class="t"><div class="cl">${badge(r[5],r[6],r[7])}<div><span class="lab">${r[0]}</span><span class="cn">${r[8]}</span></div></div><h4>${r[1]}</h4><p>${r[2]}</p></div></div>`).join('')}</div></div>${foot}</div>`;
 
 /* ---------- landing: shared ---------- */
 const H=2; /* floodlights chosen; heroes 1, 3 and 4 kept below for reference */
@@ -511,6 +511,6 @@ setTimeout(boot1,3000);
 }
 </script>
 <script>if(window.ScrollTrigger){const rf=()=>ScrollTrigger.refresh();document.fonts&&document.fonts.ready.then(rf);addEventListener("load",rf)}</script>
-<script src="lib/site.js?v=202611272354"></script>
+<script src="lib/site.js?v=202611280011"></script>
 </body>
 </html>

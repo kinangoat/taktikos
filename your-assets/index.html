@@ -841,7 +841,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .q3-x1 i{height:120px}.q3-x2 i{height:88px;background:var(--Al)!important}.q3-x3 i{height:64px;background:var(--Al)!important}
 .q3-pd{background:none!important;color:var(--k)!important;padding:0!important}
 </style>
-<link rel="stylesheet" href="../lib/site.css?v=202611280011"><link rel="stylesheet" href="../lib/mock.css?v=202611280011">
+<link rel="stylesheet" href="../lib/site.css?v=202611280015"><link rel="stylesheet" href="../lib/mock.css?v=202611280015">
 <style>@media (min-width:1100px){.pg>.foot,.bhd,.rsl,.q2-band,.yb,.pfh,.ftb,.pg>.pl,.pg>.sec,.pg>.rank,.fth{padding-left:max(30px,calc((100vw - 1100px) / 2))!important;padding-right:max(30px,calc((100vw - 1100px) / 2))!important}}</style>
 </head>
 <body>
@@ -852,7 +852,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <div class="scroll"><div class="pg" id="pg"></div></div>
 <p class="cap">The full page at desktop width. It scrolls sideways on a narrow screen. Your changes are saved in this browser.</p>
 </div></div>
-<script src="../lib/gsap.min.js?v=202611280011"></script><script src="../lib/ScrollTrigger.min.js?v=202611280011"></script>
+<script src="../lib/gsap.min.js?v=202611280015"></script><script src="../lib/ScrollTrigger.min.js?v=202611280015"></script>
 <script>
 {
 const M=['Goals','Shots','Key passes','Assists','Dribbles','Prog. carries','Pass acc.','Duels won','Aerials won','Pressures'];
@@ -939,7 +939,7 @@ const CTL=(dk,ww=true)=>`<div class="ctl${dk?' dk':''}">
 ${ww?` <div class="cg"><div class="ch"><em>03</em><h4>Weigh What Matters</h4><button class="rs" id="rs">Reset</button></div><div id="wts">${wts()}</div><p class="bnt">Weights are shares of the fit score. Each stat is a percentile against attackers in the same league.</p></div>`:''}</div>`;
 const HEAD=`<div class="bhd"><div class="lab">Build Your Own</div><h2 class="vh">Find Your Own <i>Next Signing</i></h2><p class="stand">Pick a role, set your limits and decide what matters. The model ranks every attacker that fits, and you can make the card for any of them.</p>
  <div class="kn">${[['Attackers','2,140'],['Leagues','41'],['Roles','16'],['Minutes','900+']].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div></div>`;
-const NAV=`<div class="nav"><b>Taktikos</b><span>Reports · Build Your Own · Method · About</span></div>`,FOOT=`<div class="foot"><span>Data: API-Football, Understat. Market values: Transfermarkt. Sample players and numbers.</span><span>Build Your Own</span></div>`;
+const NAV=`<div class="nav"><b>Taktikos</b><span>Reports · Build Your Own · Method · About</span></div>`,FOOT=`<div class="foot"><span>Data: FotMob for reports, API-Football for Build Your Own. Sample players and numbers.</span><span>Build Your Own</span></div>`;
 /* ---------- Your Assets page ---------- */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G=window.gsap&&!RM?window.gsap:null;
@@ -990,7 +990,7 @@ const chart=(pts,W=1100,H=190)=>{W=Math.max(260,Math.round(W));const pl=40,pr=14
  ${pts.map((p,i)=>`<circle class="ydt${i===pts.length-1?' last':''}" cx="${X(i)}" cy="${Y(p.s)}" r="${i===pts.length-1?5:3}"/>`).join('')}</svg>`};
 let lastScore=null;
 const NAV2=`<div class="nav"><b>Taktikos</b><span>Reports · Build Your Own · Your assets · Method · About</span></div>`;
-const FOOT2=`<div class="foot yft"><span>Market values: Transfermarkt, updated monthly. Sample players and numbers.</span><span>Your assets</span></div>`;
+const FOOT2=`<div class="foot yft"><span>Sample players and numbers.</span><span>Your assets</span></div>`;
 
 /* ---------- three layouts, all espresso ---------- */
 PET='#3a2820';
@@ -1065,6 +1065,6 @@ motion(true);
 
 </script>
 <script>if(window.ScrollTrigger){const rf=()=>ScrollTrigger.refresh();document.fonts&&document.fonts.ready.then(rf);addEventListener("load",rf)}</script>
-<script src="../lib/site.js?v=202611280011"></script>
+<script src="../lib/site.js?v=202611280015"></script>
 </body>
 </html>

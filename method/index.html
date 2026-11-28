@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Method · Taktikos</title><meta name="description" content="Scouting reports built on public data: a real problem at a real club, four players who could solve it, and a verdict.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../lib/pages.css?v=202611280011"><link rel="stylesheet" href="../lib/site.css?v=202611280011">
+<link rel="stylesheet" href="../lib/pages.css?v=202611280015"><link rel="stylesheet" href="../lib/site.css?v=202611280015">
 <style>
 .pipe{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(30px,4vw,50px)}
 .track{position:absolute;left:calc(var(--gut) + 27.5px);top:29px;bottom:calc(clamp(36px,5vw,60px) + 29px);width:3px;background:var(--r);border-radius:3px}
@@ -42,7 +42,7 @@
 <main>
 <section class="hero"><div class="wrap"><div class="lb">Method</div><h1>From Data <i>to a Verdict</i></h1><p class="sf">How every number on this site is made, in six steps. Nothing is hidden, so you can check any of it.</p></div></section>
 <section class="pipe" id="pipe"><div class="wrap"><div class="track" id="track" aria-hidden="true"><u></u><i></i></div>
- <div class="st"><span class="n">1</span><div><h2>Collect</h2><p>Season stats for every player with at least 900 minutes, from API-Football. Expected goals for the big five leagues, from Understat. Market values from Transfermarkt.</p></div><div class="dg"><span class="chip2">API-Football</span><span class="chip2">Understat</span><span class="chip2">Transfermarkt</span></div></div>
+ <div class="st"><span class="n">1</span><div><h2>Collect</h2><p>Reports use FotMob’s 2025/26 league stats, including expected goals and transfer values. Build Your Own uses API-Football season stats for every player with at least 900 minutes.</p></div><div class="dg"><span class="chip2">FotMob</span><span class="chip2">API-Football</span></div></div>
  <div class="st"><span class="n">2</span><div><h2>Per 90</h2><p>Every count becomes a rate per 90 minutes, so a substitute and a starter compare fairly.</p></div><div class="dg"><div class="eq">12 ÷ 1,840 × 90 = 0.59<small>12 shots in 1,840 minutes is 0.59 shots per 90</small></div></div></div>
  <div class="st"><span class="n">3</span><div><h2>Percentiles</h2><p>Each rate is ranked within its own league, from 0 to 100. A 90 means he beats nine in ten players there.</p></div><div class="dg"><div class="bar"><div><span>Shots</span><i><u style="width:86%"></u></i><b>86</b></div><div><span>Dribbles</span><i><u style="width:72%"></u></i><b>72</b></div><div><span>Aerials</span><i><u style="width:31%"></u></i><b>31</b></div></div></div></div>
  <div class="st"><span class="n">4</span><div><h2>Role Weights</h2><p>Each of the sixteen roles weights the stats that matter to it. An inverted winger cares about dribbles and chances; a target man cares about headers. The weights always add up to 100.</p></div><div class="dg"><span class="chip2">Dribbles 22</span><span class="chip2">Key passes 20</span><span class="chip2">Assists 18</span><span class="chip2">+5 more</span></div></div>
@@ -52,12 +52,12 @@
 <section class="honest"><h2>What It <i style="color:var(--P)">Can't Do</i></h2><ul><li><b>See everything</b>Public data misses a lot: injuries, attitude, how a player trains. The numbers start the search; they don't finish it.</li><li><b>Compare every league</b>League strength is an estimate. A move between very different leagues is always a risk.</li><li><b>Predict the price</b>Our value is what a player should cost on his numbers, not what a club will pay.</li></ul></section>
 <section class="outro"><div class="wrap"><div><h2>Try the <i>Method Yourself</i></h2><p>Build your own shortlist with the same roles, weights and fit scores, or read how it works in a real report.</p></div><div class="btns"><a class="btn gd" href="../build/">Build Your Own</a><a class="btn ol" href="../reports/arsenal-winger/">Read a report</a></div></div></section>
 </main>
-<div class="foot"><span>Data: API-Football, Understat. Market values: Transfermarkt. Sample numbers.</span><span>Taktikos</span></div>
+<div class="foot"><span>Data: FotMob for reports, API-Football for Build Your Own. Sample numbers.</span><span>Taktikos</span></div>
 <script>
 (()=>{const pipe=document.getElementById('pipe'),tr=document.getElementById('track'),sts=[...pipe.querySelectorAll('.st')],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const up=()=>{const r=tr.getBoundingClientRect(),y=innerHeight*.55,p=Math.max(0,Math.min(1,(y-r.top)/r.height));tr.style.setProperty('--p',(p*100).toFixed(2)+'%');
  sts.forEach(s=>{const n=s.querySelector('.n').getBoundingClientRect();s.classList.toggle('lit',RM||n.top+n.height/2<=y)})};
 let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;up()})},{passive:true});addEventListener('resize',up);up()})();
 </script>
-<script src="../lib/site.js?v=202611280011"></script>
+<script src="../lib/site.js?v=202611280015"></script>
 </body></html>

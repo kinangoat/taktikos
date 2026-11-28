@@ -28,4 +28,6 @@ GitHub Pages is free for public repositories. A private repository needs a paid 
 
 ## Data
 
-Players and numbers are samples until the data pipeline is wired up. Sources planned: API-Football (match stats), Understat (xG, big five leagues), Transfermarkt market values typed by hand for featured players.
+- Reports: FotMob 2025/26 league leaderboards (stats, xG, transfer values), read by hand. Each report names its read dates.
+- Build Your Own: API-Football season stats, fetched by `scripts/fetch.py` and built into `lib/players-real.js`.
+- Your Assets: sample players and numbers.

@@ -500,7 +500,7 @@ const VERD={1:()=>{const E=ESSAY,sec=(i)=>`<h4 class="fh"><span>0${i+1}</span>${
  <blockquote class="pq">${QUOTE}</blockquote>
  <div class="split"><div>${sec(3)}</div><aside>${card()}<p class="ac">His two weakest numbers, passes and dribbles, are the risk. His passing sits near the bottom of the Bundesliga.</p></aside></div>
  <div class="col">${sec(4)}<div class="sign">Verdict: sign ${V.n}</div></div></div></div>`}};
-const NAV=`<div class="nav"><b>Taktikos</b><span>Reports · Build Your Own · Method · About</span></div>`,FOOT=`<div class="foot"><span>Data: FotMob league stats, 2025/26, read 27 and 28 Nov 2026. Transfer values: FotMob. Photos: Wikimedia Commons, credited on each.</span><span>Report no. 2</span></div>`;
+const NAV=`<div class="nav"><b>Taktikos</b><span>Reports · Build Your Own · Method · About</span></div>`,FOOT=`<div class="foot"><span>Data: FotMob league stats, 2025/26, read 27 and 28 Nov 2026. Transfer values: FotMob. Verdict photo: Wikimedia Commons, credited on it.</span><span>Report no. 2</span></div>`;
 const state={p:'1',v:'1'};
 const render=()=>{document.getElementById('pg').innerHTML=NAV+PROB[state.p]()+PLAYERS()+VERD[state.v]()+FOOT;initCard();
  document.querySelectorAll('.opts button').forEach(b=>b.setAttribute('aria-pressed',String(state[b.dataset.g]===b.dataset.v)))};
